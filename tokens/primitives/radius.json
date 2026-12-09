@@ -36,6 +36,20 @@
         "unit": "px"
       }
     },
+    "xxl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "xxxl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
     "full": {
       "$type": "dimension",
       "$value": {

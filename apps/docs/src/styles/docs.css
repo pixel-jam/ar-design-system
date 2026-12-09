@@ -55,6 +55,13 @@
   --sl-line-height-headings: var(--ar-line-height-snug);
 }
 
+/* Docs-only sizes. Derived from the 4 px spacing base (--ar-spacing-1) so no raw px lives here:
+   25 x 4 = 100 (colour swatch column), 20 x 4 = 80 (radius shape). */
+:root {
+  --docs-swatch-width: calc(var(--ar-spacing-1) * 25);
+  --docs-radius-box-size: calc(var(--ar-spacing-1) * 20);
+}
+
 /* ---------- helpers ---------- */
 .ar-muted { color: var(--ar-color-text-secondary); }
 .ar-only-light, .ar-only-dark { display: block; }
@@ -95,32 +102,46 @@
 }
 
 /* ---------- colour swatches ---------- */
+/* One full-width row per token: a fixed swatch column on the left, details on the right.
+   The card wraps instead of using a breakpoint, so on narrow screens the details drop below the swatch. */
 .ar-swatch-group__title { text-transform: capitalize; }
-.ar-swatch-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(calc(var(--ar-spacing-16) * 4), 1fr));
-  gap: var(--ar-spacing-4);
-}
+.ar-swatch-list { display: flex; flex-direction: column; gap: var(--ar-spacing-3); }
 .ar-swatch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--ar-spacing-4);
+  padding: var(--ar-spacing-3);
   border: thin solid var(--ar-color-border-default);
   border-radius: var(--ar-radius-lg);
   background: var(--ar-color-surface-raised);
-  overflow: hidden;
 }
 .ar-swatch__fill {
+  flex: 0 0 var(--docs-swatch-width);
+  inline-size: var(--docs-swatch-width);
+  min-block-size: calc(var(--ar-spacing-1) * 20);
   display: grid;
   place-items: center;
-  block-size: calc(var(--ar-spacing-16) * 1.5);
   font-size: var(--ar-font-size-2xl);
   font-weight: var(--ar-font-weight-bold);
-  border-block-end: thin solid var(--ar-color-border-default);
+  border: thin solid var(--ar-color-border-default);
+  border-radius: var(--ar-radius-md);
 }
-.ar-swatch__body { padding: var(--ar-spacing-3) var(--ar-spacing-4) var(--ar-spacing-4); }
-.ar-swatch__name { word-break: break-all; }
-.ar-swatch__desc { margin: var(--ar-spacing-1) 0 0; font-size: var(--ar-font-size-sm); color: var(--ar-color-text-secondary); }
-.ar-swatch__meta { margin: var(--ar-spacing-3) 0 0; font-size: var(--ar-font-size-sm); }
-.ar-swatch__meta dt { color: var(--ar-color-text-secondary); margin-block-start: var(--ar-spacing-2); }
-.ar-swatch__meta dd { margin: 0; }
+.ar-swatch__body {
+  flex: 1 1 calc(var(--ar-spacing-16) * 4);
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--ar-spacing-2);
+}
+.ar-swatch__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--ar-spacing-1) var(--ar-spacing-3); }
+.ar-swatch__name { word-break: break-all; font-weight: var(--ar-font-weight-semibold); }
+.ar-swatch__desc { margin: 0; font-size: var(--ar-font-size-sm); color: var(--ar-color-text-secondary); }
+.ar-swatch__meta { display: flex; flex-wrap: wrap; gap: var(--ar-spacing-1) var(--ar-spacing-6); margin: 0; font-size: var(--ar-font-size-sm); }
+.ar-swatch__item { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--ar-spacing-2); }
+.ar-swatch__item dt { color: var(--ar-color-text-secondary); margin: 0; }
+.ar-swatch__item dd { margin: 0; }
 
 /* ---------- spacing ---------- */
 .ar-scale { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--ar-spacing-2); }
@@ -131,7 +152,7 @@
 /* ---------- radius ---------- */
 .ar-radius-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--ar-spacing-16) * 2), 1fr)); gap: var(--ar-spacing-6); }
 .ar-radius { display: grid; gap: var(--ar-spacing-2); justify-items: start; margin: 0; }
-.ar-radius__box { display: block; inline-size: calc(var(--ar-spacing-16) * 1.5); block-size: calc(var(--ar-spacing-16) * 1.5); background: var(--ar-color-surface-subtle); border: thin solid var(--ar-color-border-strong); }
+.ar-radius__box { display: block; inline-size: var(--docs-radius-box-size); block-size: var(--docs-radius-box-size); background: var(--ar-color-action-primary-background); }
 
 /* ---------- type scale ---------- */
 .ar-type-list { list-style: none; padding: 0; margin: 0; }
