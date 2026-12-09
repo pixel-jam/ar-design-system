@@ -1,0 +1,64 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "version": "2025.10",
+  "name": "AR Design System",
+  "description": "Resolves tier 1 primitives, then the brand modifier, then the theme modifier (tier 2).",
+  "sets": {
+    "primitives": {
+      "description": "Tier 1 primitives.",
+      "sources": [
+        {
+          "$ref": "./primitives/color.json"
+        },
+        {
+          "$ref": "./primitives/spacing.json"
+        },
+        {
+          "$ref": "./primitives/radius.json"
+        },
+        {
+          "$ref": "./primitives/typography.json"
+        },
+        {
+          "$ref": "./primitives/motion.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "brand": {
+      "description": "Brand. Core uses the primitives unchanged.",
+      "default": "core",
+      "contexts": {
+        "core": []
+      }
+    },
+    "theme": {
+      "description": "Theme: tier 2 semantic roles.",
+      "default": "light",
+      "contexts": {
+        "light": [
+          {
+            "$ref": "./semantic/light.json"
+          }
+        ],
+        "dark": [
+          {
+            "$ref": "./semantic/dark.json"
+          }
+        ]
+      }
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/primitives"
+    },
+    {
+      "$ref": "#/modifiers/brand"
+    },
+    {
+      "$ref": "#/modifiers/theme"
+    }
+  ]
+}
