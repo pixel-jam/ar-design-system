@@ -12,6 +12,7 @@ const sections = kind === 'roles'
   : colourScales().map((g) => ({ title: g.scale, tokens: g.tokens }));
 const themes = ['light', 'dark'] as const;
 ---
+<div class="ar-example">
 {sections.map((section) => (
   <section class="ar-swatch-group">
     <h3 class="ar-swatch-group__title">{section.title}</h3>
@@ -58,3 +59,4 @@ const themes = ['light', 'dark'] as const;
     </div>
   </section>
 ))}
+</div>

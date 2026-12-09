@@ -59,8 +59,15 @@
    25 x 4 = 100 (colour swatch column), 20 x 4 = 80 (radius shape). */
 :root {
   --docs-swatch-width: calc(var(--ar-spacing-1) * 25);
+  --docs-swatch-height: var(--docs-swatch-width); /* the swatch is square; its height is the card's minimum height */
   --docs-radius-box-size: calc(var(--ar-spacing-1) * 20);
 }
+
+/* ---------- examples ---------- */
+/* Every example (swatch lists, spacing bars, radius shapes, type samples) carries .ar-example.
+   One rule gives all of them the same gap below the paragraph that introduces them.
+   Starlight's own `* + *` margin is layered, so this unlayered rule wins. */
+p + .ar-example { margin-top: var(--ar-spacing-12); }
 
 /* ---------- helpers ---------- */
 .ar-muted { color: var(--ar-color-text-secondary); }
@@ -102,10 +109,15 @@
 }
 
 /* ---------- colour swatches ---------- */
-/* One full-width row per token: a fixed swatch column on the left, details on the right.
-   The card wraps instead of using a breakpoint, so on narrow screens the details drop below the swatch. */
+/* A card is a row: a 100 px swatch on the left, a content column on the right.
+   The content column has two groups. The head (name + description) sits on the swatch's top edge,
+   the meta (Value + Contrast) sits on its bottom edge. If the content is taller than the swatch,
+   the swatch stretches to the card height so both edges still line up. No breakpoint is used:
+   when the card is too narrow the content column wraps below the swatch. */
 .ar-swatch-group__title { text-transform: capitalize; }
 .ar-swatch-list { display: flex; flex-direction: column; gap: var(--ar-spacing-3); }
+/* Starlight puts a margin on every element that follows a sibling; nothing inside a card wants one. */
+.ar-swatch * { margin: 0; }
 .ar-swatch {
   display: flex;
   flex-wrap: wrap;
@@ -119,7 +131,7 @@
 .ar-swatch__fill {
   flex: 0 0 var(--docs-swatch-width);
   inline-size: var(--docs-swatch-width);
-  min-block-size: calc(var(--ar-spacing-1) * 20);
+  min-block-size: var(--docs-swatch-height);
   display: grid;
   place-items: center;
   font-size: var(--ar-font-size-2xl);
@@ -130,18 +142,22 @@
 .ar-swatch__body {
   flex: 1 1 calc(var(--ar-spacing-16) * 4);
   min-inline-size: 0;
+  min-block-size: var(--docs-swatch-height);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: var(--ar-spacing-2);
+  justify-content: space-between;
+  gap: var(--ar-spacing-3);
 }
 .ar-swatch__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--ar-spacing-1) var(--ar-spacing-3); }
-.ar-swatch__name { word-break: break-all; font-weight: var(--ar-font-weight-semibold); }
-.ar-swatch__desc { margin: 0; font-size: var(--ar-font-size-sm); color: var(--ar-color-text-secondary); }
-.ar-swatch__meta { display: flex; flex-wrap: wrap; gap: var(--ar-spacing-1) var(--ar-spacing-6); margin: 0; font-size: var(--ar-font-size-sm); }
-.ar-swatch__item { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--ar-spacing-2); }
-.ar-swatch__item dt { color: var(--ar-color-text-secondary); margin: 0; }
-.ar-swatch__item dd { margin: 0; }
+.ar-swatch__name { overflow-wrap: anywhere; font-weight: var(--ar-font-weight-semibold); }
+.ar-swatch__desc { font-size: var(--ar-font-size-sm); color: var(--ar-color-text-secondary); }
+.ar-swatch__meta { display: flex; flex-wrap: wrap; gap: var(--ar-spacing-1) var(--ar-spacing-6); margin-block-start: auto; font-size: var(--ar-font-size-sm); }
+/* Each item is a label directly beside its own value, on one shared baseline. Items are plain
+   label+value pairs (no fixed label column), so in a single row each label hugs its value, and when
+   the two items wrap onto separate rows both labels start at the same left edge. */
+.ar-swatch__item { display: flex; align-items: baseline; gap: var(--ar-spacing-2); }
+.ar-swatch__item dt { flex: none; color: var(--ar-color-text-secondary); }
+.ar-swatch__item dd { min-inline-size: 0; overflow-wrap: break-word; }
 
 /* ---------- spacing ---------- */
 .ar-scale { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--ar-spacing-2); }
