@@ -13,8 +13,8 @@
     "packages/*"
   ],
   "scripts": {
-    "check": "npm run tokens:lint",
-    "tokens:build": "echo 'tokens:build is not implemented yet' && exit 1",
+    "check": "npm run tokens:lint && npm run tokens:build",
+    "tokens:build": "node scripts/tokens-build.mjs",
     "tokens:lint": "node scripts/tokens-lint.mjs",
     "docs:dev": "echo 'docs:dev is not implemented yet: no docs app' && exit 1",
     "docs:build": "echo 'docs:build is not implemented yet: no docs app' && exit 1"
