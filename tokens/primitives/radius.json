@@ -36,14 +36,14 @@
         "unit": "px"
       }
     },
-    "xxl": {
+    "2xl": {
       "$type": "dimension",
       "$value": {
         "value": 16,
         "unit": "px"
       }
     },
-    "xxxl": {
+    "3xl": {
       "$type": "dimension",
       "$value": {
         "value": 20,
