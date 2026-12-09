@@ -1,0 +1,65 @@
+# AGENTS.md
+
+Rules for any AI agent (and any human) working in this repository.
+If a rule here conflicts with something else, this file wins.
+
+## 1. Source of truth
+
+- This repository is the single source of truth for the AR Design System.
+- If something in Figma, docs, chat or memory disagrees with the repository, the repository is right.
+  Report the difference; do not silently "fix" the repository to match an outside source.
+
+## 2. Tokens
+
+### Three tiers
+
+| Tier | Name      | May contain                     |
+|------|-----------|---------------------------------|
+| 1    | Primitive | Raw values (hex, px, ms, etc.)  |
+| 2    | Semantic  | Aliases to **primitives** only  |
+| 3    | Component | Aliases to **semantic** only    |
+
+- Semantic tokens may only alias primitive tokens.
+- Component tokens may only alias semantic tokens.
+- No tier may skip a level or point upward.
+
+### Format and naming
+
+- Tokens use the **DTCG 2025.10** format (Design Tokens Community Group).
+- CSS custom properties use the `--ar-` prefix, e.g. `--ar-color-primary`.
+
+### No raw values outside tier 1
+
+- Never write raw values (hex colours, `px`, `rem`, raw numbers for spacing/size, etc.)
+  anywhere except tier 1 primitive tokens.
+- Everywhere else, reference a token.
+
+## 3. Files you must not edit
+
+- Never edit generated files. Change the source and regenerate instead.
+- Never edit anything in `reports/`. Reports are produced by tooling only.
+
+## 4. Secrets
+
+- This repository is **public**. Never commit secrets: API keys, tokens, passwords,
+  private URLs, `.env` files or credentials of any kind.
+
+## 5. Workflow
+
+- Always work on a branch. Never push to `main`.
+- Every change goes through a pull request.
+- Run `npm run check` before proposing a change, and report its result.
+
+## 6. Result vocabulary
+
+When reporting the outcome of any check, use only these words:
+
+| Result        | Meaning                                                 |
+|---------------|---------------------------------------------------------|
+| `pass`        | Checked and correct.                                    |
+| `fail`        | Checked and wrong.                                      |
+| `drift`       | Two sources that should match no longer do.             |
+| `gap`         | Something expected is missing.                          |
+| `not-checked` | Not verified (say why).                                 |
+
+Do not use other words such as "ok", "warning" or "probably fine".
