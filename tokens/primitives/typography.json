@@ -1,5 +1,5 @@
 {
-  "fontFamily": {
+  "font-family": {
     "$type": "fontFamily",
     "$description": "System font stacks (no web fonts to load).",
     "sans": {
@@ -23,7 +23,7 @@
       ]
     }
   },
-  "fontSize": {
+  "font-size": {
     "$description": "Font sizes in rem so they follow the user browser setting.",
     "xs": {
       "$type": "dimension",
@@ -82,7 +82,7 @@
       }
     }
   },
-  "fontWeight": {
+  "font-weight": {
     "$type": "fontWeight",
     "$description": "Font weights.",
     "regular": {
@@ -98,7 +98,7 @@
       "$value": 700
     }
   },
-  "lineHeight": {
+  "line-height": {
     "$type": "number",
     "$description": "Unitless line heights.",
     "tight": {

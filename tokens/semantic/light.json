@@ -7,11 +7,11 @@
         "$description": "Default body and heading text."
       },
       "secondary": {
-        "$value": "{color.neutral.600}",
+        "$value": "{color.neutral.700}",
         "$description": "Supporting text, captions, helper text."
       },
       "muted": {
-        "$value": "{color.neutral.500}",
+        "$value": "{color.neutral.600}",
         "$description": "De-emphasised text such as placeholders and disabled labels."
       },
       "inverse": {

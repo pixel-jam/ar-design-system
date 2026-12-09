@@ -169,9 +169,9 @@ if (!semanticLight || !semanticDark) {
   const TEXT = 4.5, UI = 3;
   const pairs = [
     ['text.primary', 'surface.page', TEXT], ['text.primary', 'surface.raised', TEXT], ['text.primary', 'surface.subtle', TEXT],
-    ['text.secondary', 'surface.page', TEXT], ['text.secondary', 'surface.raised', TEXT],
-    ['text.muted', 'surface.page', TEXT], ['text.muted', 'surface.raised', TEXT],
-    ['text.link', 'surface.page', TEXT], ['text.link', 'surface.raised', TEXT],
+    ['text.secondary', 'surface.page', TEXT], ['text.secondary', 'surface.raised', TEXT], ['text.secondary', 'surface.subtle', TEXT],
+    ['text.muted', 'surface.page', TEXT], ['text.muted', 'surface.raised', TEXT], ['text.muted', 'surface.subtle', TEXT],
+    ['text.link', 'surface.page', TEXT], ['text.link', 'surface.raised', TEXT], ['text.link', 'surface.subtle', TEXT],
     ['text.inverse', 'surface.inverse', TEXT],
     ['action.primary.foreground', 'action.primary.background', TEXT],
     ['action.primary.foreground', 'action.primary.background-hover', TEXT],

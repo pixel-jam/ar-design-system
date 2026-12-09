@@ -13,10 +13,14 @@
     "packages/*"
   ],
   "scripts": {
-    "check": "npm run tokens:lint && npm run tokens:build",
-    "tokens:build": "node scripts/tokens-build.mjs",
-    "tokens:lint": "node scripts/tokens-lint.mjs",
+    "check": "node scripts/check.mjs",
+    "tokens:build": "tz build",
+    "tokens:lint": "node scripts/tokens-lint.mjs && tz check",
     "docs:dev": "echo 'docs:dev is not implemented yet: no docs app' && exit 1",
     "docs:build": "echo 'docs:build is not implemented yet: no docs app' && exit 1"
+  },
+  "devDependencies": {
+    "@terrazzo/cli": "^2.11.0",
+    "@terrazzo/plugin-css": "^2.11.0"
   }
 }
