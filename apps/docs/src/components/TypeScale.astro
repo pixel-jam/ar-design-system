@@ -1,0 +1,61 @@
+---
+import { fontFamilies, fontSizes, fontWeights, lineHeights, shortName } from '../lib/tokens';
+const sizes = fontSizes();
+const families = fontFamilies();
+const weights = fontWeights();
+const leadings = lineHeights();
+const sample = 'The quick brown fox jumps over the lazy dog';
+---
+<h3>Font sizes</h3>
+<ul class="ar-type-list">
+  {sizes.map((s) => (
+    <li class="ar-type-row">
+      <div class="ar-type-row__meta">
+        <code>{shortName(s.name)}</code>
+        <span class="ar-muted">{s.value}</span>
+      </div>
+      <p class="ar-type-row__sample" style={`font-size: var(${s.name});`}>{sample}</p>
+    </li>
+  ))}
+</ul>
+
+<h3>Font families</h3>
+<ul class="ar-type-list">
+  {families.map((f) => (
+    <li class="ar-type-row">
+      <div class="ar-type-row__meta">
+        <code>{shortName(f.name)}</code>
+        <span class="ar-muted">{f.value}</span>
+      </div>
+      <p class="ar-type-row__sample" style={`font-family: var(${f.name});`}>{sample}</p>
+    </li>
+  ))}
+</ul>
+
+<h3>Font weights</h3>
+<ul class="ar-type-list">
+  {weights.map((w) => (
+    <li class="ar-type-row">
+      <div class="ar-type-row__meta">
+        <code>{shortName(w.name)}</code>
+        <span class="ar-muted">{w.value}</span>
+      </div>
+      <p class="ar-type-row__sample" style={`font-weight: var(${w.name});`}>{sample}</p>
+    </li>
+  ))}
+</ul>
+
+<h3>Line heights</h3>
+<ul class="ar-type-list">
+  {leadings.map((l) => (
+    <li class="ar-type-row">
+      <div class="ar-type-row__meta">
+        <code>{shortName(l.name)}</code>
+        <span class="ar-muted">{l.value}</span>
+      </div>
+      <p class="ar-type-row__sample ar-type-row__sample--paragraph" style={`line-height: var(${l.name});`}>
+        {sample}. {sample}. {sample}.
+      </p>
+    </li>
+  ))}
+</ul>

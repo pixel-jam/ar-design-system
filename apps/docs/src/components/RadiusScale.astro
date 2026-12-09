@@ -1,0 +1,13 @@
+---
+import { radius, shortName } from '../lib/tokens';
+const items = radius();
+---
+<ul class="ar-radius-grid">
+  {items.map((r) => (
+    <li class="ar-radius">
+      <span class="ar-radius__box" style={`border-radius: var(${r.name});`}></span>
+      <code>{shortName(r.name)}</code>
+      <span class="ar-muted">{r.value === '9999px' ? '9999px (full)' : r.value}</span>
+    </li>
+  ))}
+</ul>

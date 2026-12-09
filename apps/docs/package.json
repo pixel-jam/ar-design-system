@@ -1,0 +1,18 @@
+{
+  "name": "@ar/docs",
+  "version": "0.0.0",
+  "private": true,
+  "description": "AR Design System documentation site (Astro Starlight).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@ar/tokens": "^0.0.0",
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.4.14"
+  }
+}

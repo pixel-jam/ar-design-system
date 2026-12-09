@@ -1,0 +1,22 @@
+---
+title: AR Design System
+description: Tokens, components and docs for the AR Design System.
+template: splash
+hero:
+  tagline: One source of truth for colour, space, shape and type, built from design tokens.
+  actions:
+    - text: Explore the foundations
+      link: foundations/colour/
+      icon: right-arrow
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<CardGrid>
+  <Card title="Generated from the tokens" icon="setting">
+    Every swatch, scale and ratio on these pages is read from the built `--ar-` CSS variables, so the docs cannot drift from the code.
+  </Card>
+  <Card title="Light and dark" icon="moon">
+    Use the switch in the header. It sets `data-theme` on the page, and every value on the Foundations pages updates with it.
+  </Card>
+</CardGrid>

@@ -1,0 +1,22 @@
+---
+title: Colour
+description: Colour roles and the scales behind them, with values and contrast in light and dark.
+sidebar:
+  order: 1
+---
+
+import ColourSwatches from '../../../components/ColourSwatches.astro';
+
+Colour has two tiers. **Roles** (tier 2) say what a colour is for, such as `text-primary` or `action-primary-background`. They only ever point at **scales** (tier 1), which hold the raw values. Use roles in your work and never a scale directly.
+
+Each card shows the value and the contrast ratio for the theme currently selected in the header. Text roles must reach 4.5:1 (WCAG AA) and `border-strong` and `focus-ring` must reach 3:1. Where a role has no minimum, the ratio is shown for information only.
+
+## Roles
+
+<ColourSwatches kind="roles" />
+
+## Scales
+
+Scale swatches are measured against the page surface of the current theme.
+
+<ColourSwatches kind="scales" />

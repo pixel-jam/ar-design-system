@@ -16,8 +16,8 @@
     "check": "node scripts/check.mjs",
     "tokens:build": "tz build",
     "tokens:lint": "node scripts/tokens-lint.mjs && tz check",
-    "docs:dev": "echo 'docs:dev is not implemented yet: no docs app' && exit 1",
-    "docs:build": "echo 'docs:build is not implemented yet: no docs app' && exit 1"
+    "docs:dev": "npm run tokens:build && npm run dev -w @ar/docs",
+    "docs:build": "npm run tokens:build && npm run build -w @ar/docs"
   },
   "devDependencies": {
     "@terrazzo/cli": "^2.11.0",

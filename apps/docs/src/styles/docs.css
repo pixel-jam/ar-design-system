@@ -1,0 +1,141 @@
+/* Docs styling. Every colour, size, radius and duration here is an --ar- token (AGENTS.md:
+   no raw values outside tier 1). Starlight reads the --sl-* variables, so we point them at the
+   semantic roles; those roles change with [data-theme], so one mapping serves light and dark. */
+
+:root {
+  /* Surfaces and text */
+  --sl-color-bg: var(--ar-color-surface-page);
+  --sl-color-bg-nav: var(--ar-color-surface-raised);
+  --sl-color-bg-sidebar: var(--ar-color-surface-raised);
+  --sl-color-bg-inline-code: var(--ar-color-surface-subtle);
+  --sl-color-text: var(--ar-color-text-primary);
+  --sl-color-white: var(--ar-color-text-primary);
+  --sl-color-black: var(--ar-color-surface-page);
+  --sl-color-gray-1: var(--ar-color-text-primary);
+  --sl-color-gray-2: var(--ar-color-text-secondary);
+  --sl-color-gray-3: var(--ar-color-text-muted);
+  --sl-color-gray-4: var(--ar-color-border-strong);
+  --sl-color-gray-5: var(--ar-color-border-default);
+  --sl-color-gray-6: var(--ar-color-surface-subtle);
+  --sl-color-gray-7: var(--ar-color-surface-raised);
+  --sl-color-hairline: var(--ar-color-border-subtle);
+  --sl-color-hairline-light: var(--ar-color-border-subtle);
+  --sl-color-hairline-shade: var(--ar-color-border-default);
+
+  /* Accent */
+  --sl-color-accent-low: var(--ar-color-surface-subtle);
+  --sl-color-accent: var(--ar-color-action-primary-background);
+  --sl-color-accent-high: var(--ar-color-text-link);
+  --sl-color-text-accent: var(--ar-color-text-link);
+  --sl-color-text-invert: var(--ar-color-action-primary-foreground);
+
+  /* Feedback (asides) */
+  --sl-color-green-low: var(--ar-color-feedback-success-background);
+  --sl-color-green: var(--ar-color-feedback-success-border);
+  --sl-color-green-high: var(--ar-color-feedback-success-foreground);
+  --sl-color-orange-low: var(--ar-color-feedback-warning-background);
+  --sl-color-orange: var(--ar-color-feedback-warning-border);
+  --sl-color-orange-high: var(--ar-color-feedback-warning-foreground);
+  --sl-color-red-low: var(--ar-color-feedback-danger-background);
+  --sl-color-red: var(--ar-color-feedback-danger-border);
+  --sl-color-red-high: var(--ar-color-feedback-danger-foreground);
+
+  /* Type */
+  --sl-font: var(--ar-font-family-sans);
+  --sl-font-mono: var(--ar-font-family-mono);
+  --sl-text-body: var(--ar-font-size-md);
+  --sl-text-body-sm: var(--ar-font-size-sm);
+  --sl-text-code: var(--ar-font-size-sm);
+  --sl-text-h1: var(--ar-font-size-4xl);
+  --sl-text-h2: var(--ar-font-size-3xl);
+  --sl-text-h3: var(--ar-font-size-2xl);
+  --sl-text-h4: var(--ar-font-size-xl);
+  --sl-text-h5: var(--ar-font-size-lg);
+  --sl-line-height: var(--ar-line-height-relaxed);
+  --sl-line-height-headings: var(--ar-line-height-snug);
+}
+
+/* ---------- helpers ---------- */
+.ar-muted { color: var(--ar-color-text-secondary); }
+.ar-only-light, .ar-only-dark { display: block; }
+:root[data-theme='dark'] .ar-only-light { display: none; }
+:root:not([data-theme='dark']) .ar-only-dark { display: none; }
+
+.ar-status { font-weight: var(--ar-font-weight-semibold); }
+.ar-status--pass { color: var(--ar-color-feedback-success-foreground); }
+.ar-status--fail { color: var(--ar-color-feedback-danger-foreground); }
+
+/* ---------- theme switch ---------- */
+.ar-theme-switch {
+  display: inline-flex;
+  border: thin solid var(--ar-color-border-strong);
+  border-radius: var(--ar-radius-full);
+  padding: var(--ar-spacing-1);
+  gap: var(--ar-spacing-1);
+  background: var(--ar-color-surface-raised);
+}
+.ar-theme-switch button {
+  all: unset;
+  cursor: pointer;
+  padding: var(--ar-spacing-1) var(--ar-spacing-3);
+  border-radius: var(--ar-radius-full);
+  font-size: var(--ar-font-size-sm);
+  line-height: var(--ar-line-height-normal);
+  color: var(--ar-color-action-secondary-foreground);
+  transition: background var(--ar-duration-fast);
+}
+.ar-theme-switch button:hover { background: var(--ar-color-action-secondary-background-hover); }
+.ar-theme-switch button[aria-pressed='true'] {
+  background: var(--ar-color-action-primary-background);
+  color: var(--ar-color-action-primary-foreground);
+}
+.ar-theme-switch button:focus-visible {
+  outline: var(--ar-spacing-1) solid var(--ar-color-focus-ring);
+  outline-offset: var(--ar-spacing-1);
+}
+
+/* ---------- colour swatches ---------- */
+.ar-swatch-group__title { text-transform: capitalize; }
+.ar-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--ar-spacing-16) * 4), 1fr));
+  gap: var(--ar-spacing-4);
+}
+.ar-swatch {
+  border: thin solid var(--ar-color-border-default);
+  border-radius: var(--ar-radius-lg);
+  background: var(--ar-color-surface-raised);
+  overflow: hidden;
+}
+.ar-swatch__fill {
+  display: grid;
+  place-items: center;
+  block-size: calc(var(--ar-spacing-16) * 1.5);
+  font-size: var(--ar-font-size-2xl);
+  font-weight: var(--ar-font-weight-bold);
+  border-block-end: thin solid var(--ar-color-border-default);
+}
+.ar-swatch__body { padding: var(--ar-spacing-3) var(--ar-spacing-4) var(--ar-spacing-4); }
+.ar-swatch__name { word-break: break-all; }
+.ar-swatch__desc { margin: var(--ar-spacing-1) 0 0; font-size: var(--ar-font-size-sm); color: var(--ar-color-text-secondary); }
+.ar-swatch__meta { margin: var(--ar-spacing-3) 0 0; font-size: var(--ar-font-size-sm); }
+.ar-swatch__meta dt { color: var(--ar-color-text-secondary); margin-block-start: var(--ar-spacing-2); }
+.ar-swatch__meta dd { margin: 0; }
+
+/* ---------- spacing ---------- */
+.ar-scale { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--ar-spacing-2); }
+.ar-scale__row { display: grid; grid-template-columns: calc(var(--ar-spacing-16) * 2) calc(var(--ar-spacing-16) * 1) 1fr; align-items: center; gap: var(--ar-spacing-4); margin: 0; }
+.ar-scale__value { color: var(--ar-color-text-secondary); }
+.ar-scale__bar { display: block; block-size: var(--ar-spacing-4); background: var(--ar-color-action-primary-background); border-radius: var(--ar-radius-sm); }
+
+/* ---------- radius ---------- */
+.ar-radius-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--ar-spacing-16) * 2), 1fr)); gap: var(--ar-spacing-6); }
+.ar-radius { display: grid; gap: var(--ar-spacing-2); justify-items: start; margin: 0; }
+.ar-radius__box { display: block; inline-size: calc(var(--ar-spacing-16) * 1.5); block-size: calc(var(--ar-spacing-16) * 1.5); background: var(--ar-color-surface-subtle); border: thin solid var(--ar-color-border-strong); }
+
+/* ---------- type scale ---------- */
+.ar-type-list { list-style: none; padding: 0; margin: 0; }
+.ar-type-row { display: grid; grid-template-columns: calc(var(--ar-spacing-16) * 3) 1fr; gap: var(--ar-spacing-4); align-items: baseline; padding-block: var(--ar-spacing-3); border-block-end: thin solid var(--ar-color-border-subtle); margin: 0; }
+.ar-type-row__meta { display: grid; gap: var(--ar-spacing-1); }
+.ar-type-row__sample { margin: 0; }
+.ar-type-row__sample--paragraph { max-inline-size: calc(var(--ar-spacing-16) * 8); }

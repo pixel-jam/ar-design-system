@@ -1,0 +1,13 @@
+---
+import { shortName, spacing } from '../lib/tokens';
+const items = spacing();
+---
+<ul class="ar-scale">
+  {items.map((s) => (
+    <li class="ar-scale__row">
+      <code class="ar-scale__name">{shortName(s.name)}</code>
+      <span class="ar-scale__value">{s.value}</span>
+      <span class="ar-scale__bar" style={`inline-size: var(${s.name});`}></span>
+    </li>
+  ))}
+</ul>
