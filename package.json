@@ -1,0 +1,22 @@
+{
+  "name": "ar-design-system",
+  "version": "0.0.0",
+  "private": true,
+  "description": "AR Design System: tokens, components and docs.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "check": "npm run tokens:lint",
+    "tokens:build": "echo 'tokens:build is not implemented yet' && exit 1",
+    "tokens:lint": "echo 'not-checked: token linter is not implemented yet'",
+    "docs:dev": "echo 'docs:dev is not implemented yet: no docs app' && exit 1",
+    "docs:build": "echo 'docs:build is not implemented yet: no docs app' && exit 1"
+  }
+}
