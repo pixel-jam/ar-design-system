@@ -4,13 +4,14 @@ description: Tokens, components and docs for the AR Design System.
 template: splash
 hero:
   tagline: One source of truth for colour, space, shape and type, built from design tokens.
-  actions:
-    - text: Explore the foundations
-      link: foundations/colour/
-      icon: right-arrow
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Card, CardGrid, LinkButton } from '@astrojs/starlight/components';
+import { withBase } from '../../lib/links';
+
+<LinkButton href={withBase('foundations/colour/')} variant="primary" icon="right-arrow">
+  Explore the foundations
+</LinkButton>
 
 <CardGrid>
   <Card title="Generated from the tokens" icon="setting">
