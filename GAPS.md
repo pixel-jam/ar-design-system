@@ -131,3 +131,11 @@ To close an entry, change only its Status line to `resolved (YYYY-MM-DD): how it
 - **Gap:** What is a component contract (props, states, slots, keyboard behaviour, accessibility requirements), what format does it use, and where does it live? What are the breakpoints, container widths, elevation, z-index and icon sizing rules? What does a second brand override?
 - **Why the build could not settle it:** None of these exist yet. `contracts/schemas/` is empty, no components exist, and the docs layout uses Starlight's own breakpoints, with swatch cards stating "no breakpoint is used" in a CSS comment.
 - **Status:** open
+
+### GAP-013: The playbook's deploy-docs workflow cannot be written as specified for this repository
+
+- **Date:** 2026-12-10
+- **Built:** `.github/workflows/check.yml` (Step 18 of the Phase 1 playbook). `.github/workflows/deploy-docs.yml` was not written.
+- **Gap:** How should `deploy-docs.yml` run `withastro/action` with `path: apps/docs`, given that the lockfile (`package-lock.json`) and the token build (`npm run tokens:build`, which `docs:build` runs first) are at the repository root, not in `apps/docs`?
+- **Why the build could not settle it:** The action's own `action.yml` looks for a lockfile in `path` and stops with "No lockfile found" if there is none, and it runs the install and `npm run build` from `path`. In `apps/docs` that build is `astro build`, which does not build `packages/tokens/dist/tokens.css` first, and `apps/docs/src/lib/tokens.ts` throws without it. The playbook specifies `path apps/docs` and gives no way to reconcile this. Choosing between `path: .` with a build command, an explicit `package-manager` input, or a different deploy workflow is a decision for the person owning the design system. Not verified against a real GitHub run.
+- **Status:** open
