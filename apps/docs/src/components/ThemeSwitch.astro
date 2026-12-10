@@ -1,0 +1,35 @@
+---
+// Light/dark switch. Sets data-theme on <html>, which is what the --ar- theme selectors key off.
+// It writes the same localStorage key as Starlight's own theme script, so the choice is restored
+// on the next page load before first paint (no flash).
+---
+<ar-theme-switch>
+  <div class="ar-theme-switch" role="group" aria-label="Colour theme">
+    <button type="button" data-theme-value="light" aria-pressed="false">Light</button>
+    <button type="button" data-theme-value="dark" aria-pressed="false">Dark</button>
+  </div>
+</ar-theme-switch>
+
+<script>
+  const KEY = 'starlight-theme';
+  const root = document.documentElement;
+
+  class ArThemeSwitch extends HTMLElement {
+    connectedCallback() {
+      const buttons = this.querySelectorAll<HTMLButtonElement>('button[data-theme-value]');
+      const sync = () => {
+        const current = root.dataset.theme === 'light' ? 'light' : 'dark';
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeValue === current)));
+      };
+      buttons.forEach((b) => b.addEventListener('click', () => {
+        const theme = b.dataset.themeValue === 'light' ? 'light' : 'dark';
+        root.dataset.theme = theme;
+        try { localStorage.setItem(KEY, theme); } catch { /* storage unavailable: the switch still works for this page */ }
+        sync();
+      }));
+      new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+      sync();
+    }
+  }
+  if (!customElements.get('ar-theme-switch')) customElements.define('ar-theme-switch', ArThemeSwitch);
+</script>

@@ -1,0 +1,178 @@
+/* Docs styling. Every colour, size, radius and duration here is an --ar- token (AGENTS.md:
+   no raw values outside tier 1). Starlight reads the --sl-* variables, so we point them at the
+   semantic roles; those roles change with [data-theme], so one mapping serves light and dark. */
+
+:root {
+  /* Surfaces and text */
+  --sl-color-bg: var(--ar-color-surface-page);
+  --sl-color-bg-nav: var(--ar-color-surface-raised);
+  --sl-color-bg-sidebar: var(--ar-color-surface-raised);
+  --sl-color-bg-inline-code: var(--ar-color-surface-subtle);
+  --sl-color-text: var(--ar-color-text-primary);
+  --sl-color-white: var(--ar-color-text-primary);
+  --sl-color-black: var(--ar-color-surface-page);
+  --sl-color-gray-1: var(--ar-color-text-primary);
+  --sl-color-gray-2: var(--ar-color-text-secondary);
+  --sl-color-gray-3: var(--ar-color-text-muted);
+  --sl-color-gray-4: var(--ar-color-border-strong);
+  --sl-color-gray-5: var(--ar-color-border-default);
+  --sl-color-gray-6: var(--ar-color-surface-subtle);
+  --sl-color-gray-7: var(--ar-color-surface-raised);
+  --sl-color-hairline: var(--ar-color-border-subtle);
+  --sl-color-hairline-light: var(--ar-color-border-subtle);
+  --sl-color-hairline-shade: var(--ar-color-border-default);
+
+  /* Accent */
+  --sl-color-accent-low: var(--ar-color-surface-subtle);
+  --sl-color-accent: var(--ar-color-action-primary-background);
+  --sl-color-accent-high: var(--ar-color-text-link);
+  --sl-color-text-accent: var(--ar-color-text-link);
+  --sl-color-text-invert: var(--ar-color-action-primary-foreground);
+
+  /* Feedback (asides) */
+  --sl-color-green-low: var(--ar-color-feedback-success-background);
+  --sl-color-green: var(--ar-color-feedback-success-border);
+  --sl-color-green-high: var(--ar-color-feedback-success-foreground);
+  --sl-color-orange-low: var(--ar-color-feedback-warning-background);
+  --sl-color-orange: var(--ar-color-feedback-warning-border);
+  --sl-color-orange-high: var(--ar-color-feedback-warning-foreground);
+  --sl-color-red-low: var(--ar-color-feedback-danger-background);
+  --sl-color-red: var(--ar-color-feedback-danger-border);
+  --sl-color-red-high: var(--ar-color-feedback-danger-foreground);
+
+  /* Type */
+  --sl-font: var(--ar-font-family-sans);
+  --sl-font-mono: var(--ar-font-family-mono);
+  --sl-text-body: var(--ar-font-size-md);
+  --sl-text-body-sm: var(--ar-font-size-sm);
+  --sl-text-code: var(--ar-font-size-sm);
+  --sl-text-h1: var(--ar-font-size-4xl);
+  --sl-text-h2: var(--ar-font-size-3xl);
+  --sl-text-h3: var(--ar-font-size-2xl);
+  --sl-text-h4: var(--ar-font-size-xl);
+  --sl-text-h5: var(--ar-font-size-lg);
+  --sl-line-height: var(--ar-line-height-relaxed);
+  --sl-line-height-headings: var(--ar-line-height-snug);
+}
+
+/* Docs-only sizes. Derived from the 4 px spacing base (--ar-spacing-1) so no raw px lives here:
+   25 x 4 = 100 (colour swatch column), 20 x 4 = 80 (radius shape). */
+:root {
+  --docs-swatch-width: calc(var(--ar-spacing-1) * 25);
+  --docs-swatch-height: var(--docs-swatch-width); /* the swatch is square; its height is the card's minimum height */
+  --docs-radius-box-size: calc(var(--ar-spacing-1) * 20);
+}
+
+/* ---------- examples ---------- */
+/* Every example (swatch lists, spacing bars, radius shapes, type samples) carries .ar-example.
+   One rule gives all of them the same gap below the paragraph that introduces them.
+   Starlight's own `* + *` margin is layered, so this unlayered rule wins. */
+p + .ar-example { margin-top: var(--ar-spacing-12); }
+
+/* ---------- helpers ---------- */
+.ar-muted { color: var(--ar-color-text-secondary); }
+.ar-only-light, .ar-only-dark { display: block; }
+:root[data-theme='dark'] .ar-only-light { display: none; }
+:root:not([data-theme='dark']) .ar-only-dark { display: none; }
+
+.ar-status { font-weight: var(--ar-font-weight-semibold); }
+.ar-status--pass { color: var(--ar-color-feedback-success-foreground); }
+.ar-status--fail { color: var(--ar-color-feedback-danger-foreground); }
+
+/* ---------- theme switch ---------- */
+.ar-theme-switch {
+  display: inline-flex;
+  border: thin solid var(--ar-color-border-strong);
+  border-radius: var(--ar-radius-full);
+  padding: var(--ar-spacing-1);
+  gap: var(--ar-spacing-1);
+  background: var(--ar-color-surface-raised);
+}
+.ar-theme-switch button {
+  all: unset;
+  cursor: pointer;
+  padding: var(--ar-spacing-1) var(--ar-spacing-3);
+  border-radius: var(--ar-radius-full);
+  font-size: var(--ar-font-size-sm);
+  line-height: var(--ar-line-height-normal);
+  color: var(--ar-color-action-secondary-foreground);
+  transition: background var(--ar-duration-fast);
+}
+.ar-theme-switch button:hover { background: var(--ar-color-action-secondary-background-hover); }
+.ar-theme-switch button[aria-pressed='true'] {
+  background: var(--ar-color-action-primary-background);
+  color: var(--ar-color-action-primary-foreground);
+}
+.ar-theme-switch button:focus-visible {
+  outline: var(--ar-spacing-1) solid var(--ar-color-focus-ring);
+  outline-offset: var(--ar-spacing-1);
+}
+
+/* ---------- colour swatches ---------- */
+/* A card is a row: a 100 px swatch on the left, a content column on the right.
+   The content column has two groups. The head (name + description) sits on the swatch's top edge,
+   the meta (Value + Contrast) sits on its bottom edge. If the content is taller than the swatch,
+   the swatch stretches to the card height so both edges still line up. No breakpoint is used:
+   when the card is too narrow the content column wraps below the swatch. */
+.ar-swatch-group__title { text-transform: capitalize; }
+.ar-swatch-list { display: flex; flex-direction: column; gap: var(--ar-spacing-3); }
+/* Starlight puts a margin on every element that follows a sibling; nothing inside a card wants one. */
+.ar-swatch * { margin: 0; }
+.ar-swatch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--ar-spacing-4);
+  padding: var(--ar-spacing-3);
+  border: thin solid var(--ar-color-border-default);
+  border-radius: var(--ar-radius-lg);
+  background: var(--ar-color-surface-raised);
+}
+.ar-swatch__fill {
+  flex: 0 0 var(--docs-swatch-width);
+  inline-size: var(--docs-swatch-width);
+  min-block-size: var(--docs-swatch-height);
+  display: grid;
+  place-items: center;
+  font-size: var(--ar-font-size-2xl);
+  font-weight: var(--ar-font-weight-bold);
+  border: thin solid var(--ar-color-border-default);
+  border-radius: var(--ar-radius-md);
+}
+.ar-swatch__body {
+  flex: 1 1 calc(var(--ar-spacing-16) * 4);
+  min-inline-size: 0;
+  min-block-size: var(--docs-swatch-height);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--ar-spacing-3);
+}
+.ar-swatch__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--ar-spacing-1) var(--ar-spacing-3); }
+.ar-swatch__name { overflow-wrap: anywhere; font-weight: var(--ar-font-weight-semibold); }
+.ar-swatch__desc { font-size: var(--ar-font-size-sm); color: var(--ar-color-text-secondary); }
+.ar-swatch__meta { display: flex; flex-wrap: wrap; gap: var(--ar-spacing-1) var(--ar-spacing-6); margin-block-start: auto; font-size: var(--ar-font-size-sm); }
+/* Each item is a label directly beside its own value, on one shared baseline. Items are plain
+   label+value pairs (no fixed label column), so in a single row each label hugs its value, and when
+   the two items wrap onto separate rows both labels start at the same left edge. */
+.ar-swatch__item { display: flex; align-items: baseline; gap: var(--ar-spacing-2); }
+.ar-swatch__item dt { flex: none; color: var(--ar-color-text-secondary); }
+.ar-swatch__item dd { min-inline-size: 0; overflow-wrap: break-word; }
+
+/* ---------- spacing ---------- */
+.ar-scale { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--ar-spacing-2); }
+.ar-scale__row { display: grid; grid-template-columns: calc(var(--ar-spacing-16) * 2) calc(var(--ar-spacing-16) * 1) 1fr; align-items: center; gap: var(--ar-spacing-4); margin: 0; }
+.ar-scale__value { color: var(--ar-color-text-secondary); }
+.ar-scale__bar { display: block; block-size: var(--ar-spacing-4); background: var(--ar-color-action-primary-background); border-radius: var(--ar-radius-sm); }
+
+/* ---------- radius ---------- */
+.ar-radius-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--ar-spacing-16) * 2), 1fr)); gap: var(--ar-spacing-6); }
+.ar-radius { display: grid; gap: var(--ar-spacing-2); justify-items: start; margin: 0; }
+.ar-radius__box { display: block; inline-size: var(--docs-radius-box-size); block-size: var(--docs-radius-box-size); background: var(--ar-color-action-primary-background); }
+
+/* ---------- type scale ---------- */
+.ar-type-list { list-style: none; padding: 0; margin: 0; }
+.ar-type-row { display: grid; grid-template-columns: calc(var(--ar-spacing-16) * 3) 1fr; gap: var(--ar-spacing-4); align-items: baseline; padding-block: var(--ar-spacing-3); border-block-end: thin solid var(--ar-color-border-subtle); margin: 0; }
+.ar-type-row__meta { display: grid; gap: var(--ar-spacing-1); }
+.ar-type-row__sample { margin: 0; }
+.ar-type-row__sample--paragraph { max-inline-size: calc(var(--ar-spacing-16) * 8); }

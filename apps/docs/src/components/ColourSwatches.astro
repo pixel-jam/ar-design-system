@@ -1,0 +1,62 @@
+---
+// Colour rows generated from the built tokens: name, value and contrast ratio per theme.
+// The swatch fill is the live --ar- variable, so it follows the theme switch; the value and ratio
+// are computed for both themes and the inactive one is hidden with CSS.
+import { colourRoles, colourScales, ratioText, shortName } from '../lib/tokens';
+
+interface Props { kind: 'roles' | 'scales' }
+const { kind } = Astro.props;
+
+const sections = kind === 'roles'
+  ? colourRoles().map((g) => ({ title: g.group, tokens: g.tokens }))
+  : colourScales().map((g) => ({ title: g.scale, tokens: g.tokens }));
+const themes = ['light', 'dark'] as const;
+---
+<div class="ar-example">
+{sections.map((section) => (
+  <section class="ar-swatch-group">
+    <h3 class="ar-swatch-group__title">{section.title}</h3>
+    <div class="ar-swatch-list">
+      {section.tokens.map((t) => (
+        <article class="ar-swatch">
+          <div class="ar-swatch__fill" style={`background: var(${t.name}); color: var(${t.against});`}>
+            <span aria-hidden="true">Aa</span>
+          </div>
+          <div class="ar-swatch__body">
+            <div class="ar-swatch__head">
+              <code class="ar-swatch__name">{shortName(t.name)}</code>
+              {t.description && <p class="ar-swatch__desc">{t.description}</p>}
+            </div>
+            <dl class="ar-swatch__meta">
+              <div class="ar-swatch__item">
+                <dt>Value</dt>
+                <dd>
+                  {themes.map((theme) => (
+                    <span class={`ar-only-${theme}`}>
+                      <code>{t[theme].hex}</code>
+                      {t[theme].alias && <span class="ar-muted"> → {shortName(t[theme].alias!)}</span>}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+              <div class="ar-swatch__item">
+                <dt>Contrast</dt>
+                <dd>
+                  {themes.map((theme) => (
+                    <span class={`ar-only-${theme}`}>
+                      {ratioText(t[theme].ratio)} <span class="ar-muted">vs {shortName(t.against)}</span>
+                      {t[theme].status && (
+                        <strong class={`ar-status ar-status--${t[theme].status}`}> {t[theme].status} {t[theme].min}:1</strong>
+                      )}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+))}
+</div>

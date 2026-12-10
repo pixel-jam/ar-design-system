@@ -1,0 +1,12 @@
+# AR Design System
+
+> Tokens, components and docs for the AR Design System. The repository is the single source of truth.
+
+## Rules
+
+- [AGENTS.md](AGENTS.md): Rulebook for AI agents and contributors. Read this first.
+
+## Docs
+
+- [README.md](README.md): Project overview.
+- [LICENSE](LICENSE): License.

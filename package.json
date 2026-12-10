@@ -1,0 +1,26 @@
+{
+  "name": "ar-design-system",
+  "version": "0.0.0",
+  "private": true,
+  "description": "AR Design System: tokens, components and docs.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "tokens:build": "tz build",
+    "tokens:lint": "node scripts/tokens-lint.mjs && tz check",
+    "docs:dev": "npm run tokens:build && npm run dev -w @ar/docs",
+    "docs:build": "npm run tokens:build && npm run build -w @ar/docs"
+  },
+  "devDependencies": {
+    "@terrazzo/cli": "^2.11.0",
+    "@terrazzo/plugin-css": "^2.11.0"
+  }
+}

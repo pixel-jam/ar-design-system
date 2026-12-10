@@ -1,0 +1,151 @@
+{
+  "color": {
+    "$type": "color",
+    "text": {
+      "primary": {
+        "$value": "{color.neutral.900}",
+        "$description": "Default body and heading text."
+      },
+      "secondary": {
+        "$value": "{color.neutral.700}",
+        "$description": "Supporting text, captions, helper text."
+      },
+      "muted": {
+        "$value": "{color.neutral.600}",
+        "$description": "De-emphasised text such as placeholders and disabled labels."
+      },
+      "inverse": {
+        "$value": "{color.white}",
+        "$description": "Text placed on an inverse surface."
+      },
+      "link": {
+        "$value": "{color.accent.700}",
+        "$description": "Inline link text."
+      }
+    },
+    "surface": {
+      "page": {
+        "$value": "{color.neutral.50}",
+        "$description": "Page background."
+      },
+      "raised": {
+        "$value": "{color.white}",
+        "$description": "Cards, popovers and panels that sit above the page."
+      },
+      "subtle": {
+        "$value": "{color.neutral.100}",
+        "$description": "Quiet background for sections, table stripes and wells."
+      },
+      "inverse": {
+        "$value": "{color.neutral.900}",
+        "$description": "High-contrast surface such as a tooltip."
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "{color.neutral.200}",
+        "$description": "Hairline dividers and decorative separation."
+      },
+      "default": {
+        "$value": "{color.neutral.300}",
+        "$description": "Default border for cards and containers."
+      },
+      "strong": {
+        "$value": "{color.neutral.500}",
+        "$description": "Border for interactive controls such as inputs; meets 3:1 against the page."
+      }
+    },
+    "action": {
+      "primary": {
+        "background": {
+          "$value": "{color.accent.600}",
+          "$description": "Primary action fill."
+        },
+        "background-hover": {
+          "$value": "{color.accent.700}",
+          "$description": "Primary action fill on hover."
+        },
+        "background-active": {
+          "$value": "{color.accent.800}",
+          "$description": "Primary action fill while pressed."
+        },
+        "foreground": {
+          "$value": "{color.white}",
+          "$description": "Text and icons on the primary action fill."
+        }
+      },
+      "secondary": {
+        "background": {
+          "$value": "{color.neutral.100}",
+          "$description": "Secondary action fill."
+        },
+        "background-hover": {
+          "$value": "{color.neutral.200}",
+          "$description": "Secondary action fill on hover."
+        },
+        "background-active": {
+          "$value": "{color.neutral.300}",
+          "$description": "Secondary action fill while pressed."
+        },
+        "foreground": {
+          "$value": "{color.neutral.900}",
+          "$description": "Text and icons on the secondary action fill."
+        },
+        "border": {
+          "$value": "{color.neutral.300}",
+          "$description": "Secondary action outline."
+        }
+      }
+    },
+    "focus": {
+      "ring": {
+        "$value": "{color.accent.600}",
+        "$description": "Keyboard focus indicator."
+      }
+    },
+    "feedback": {
+      "success": {
+        "background": {
+          "$value": "{color.green.50}",
+          "$description": "Success message background."
+        },
+        "border": {
+          "$value": "{color.green.300}",
+          "$description": "Success message border."
+        },
+        "foreground": {
+          "$value": "{color.green.800}",
+          "$description": "Success message text and icon."
+        }
+      },
+      "warning": {
+        "background": {
+          "$value": "{color.amber.50}",
+          "$description": "Warning message background."
+        },
+        "border": {
+          "$value": "{color.amber.300}",
+          "$description": "Warning message border."
+        },
+        "foreground": {
+          "$value": "{color.amber.800}",
+          "$description": "Warning message text and icon."
+        }
+      },
+      "danger": {
+        "background": {
+          "$value": "{color.red.50}",
+          "$description": "Danger or error message background."
+        },
+        "border": {
+          "$value": "{color.red.300}",
+          "$description": "Danger or error message border."
+        },
+        "foreground": {
+          "$value": "{color.red.800}",
+          "$description": "Danger or error message text and icon."
+        }
+      }
+    }
+  }
+}
