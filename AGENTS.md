@@ -48,6 +48,8 @@ If a rule here conflicts with something else, this file wins.
 
 - Always work on a branch. Never push to `main`.
 - Every change goes through a pull request.
+- The way to share a change is `npm run ship -- "Message"`. It makes the branch, runs the
+  check, commits, pushes, opens the pull request and merges it once the checks pass.
 - Run `npm run check` before proposing a change, and report its result.
 
 ## 6. Result vocabulary

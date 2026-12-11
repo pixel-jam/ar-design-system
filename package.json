@@ -14,6 +14,8 @@
   ],
   "scripts": {
     "check": "node scripts/check.mjs",
+    "ship": "node scripts/ship.mjs",
+    "test:scripts": "node --test scripts/",
     "tokens:build": "tz build",
     "tokens:lint": "node scripts/tokens-lint.mjs && tz check",
     "docs:dev": "npm run tokens:build && npm run dev -w @ar/docs",
