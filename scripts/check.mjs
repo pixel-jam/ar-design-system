@@ -3,6 +3,7 @@
 // Each step is pass, fail or not-checked. Exit code is 1 if any step is fail.
 //   rulebook lint    scripts/tokens-lint.mjs  tiers, raw values, descriptions, theme parity, contrast (light + dark)
 //   terrazzo lint    tz check                 naming, descriptions, WCAG AA text contrast (default theme)
+//   script tests     npm run test:scripts     node:test tests for the scripts in scripts/
 //   build            tz build                 writes packages/tokens/dist (only runs if both lints pass)
 import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
@@ -14,6 +15,7 @@ const tz = join(root, 'node_modules', '.bin', 'tz');
 const steps = [
   { name: 'rulebook lint', cmd: process.execPath, args: [join(root, 'scripts', 'tokens-lint.mjs')], kind: 'lint' },
   { name: 'terrazzo lint', cmd: tz, args: ['check'], kind: 'lint' },
+  { name: 'script tests', cmd: 'npm', args: ['run', 'test:scripts'], kind: 'test' },
   { name: 'build', cmd: tz, args: ['build', '--no-lint'], kind: 'build' },
 ];
 
