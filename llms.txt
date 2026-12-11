@@ -5,6 +5,8 @@
 ## Rules
 
 - [AGENTS.md](AGENTS.md): Rulebook for AI agents and contributors. Read this first.
+- [DECISIONS.md](DECISIONS.md): Decisions approved by the project owner. Do not guess; follow them.
+- [GAPS.md](GAPS.md): Open questions and unexpressed requirements. Log gaps here instead of inventing answers.
 
 ## Docs
 
