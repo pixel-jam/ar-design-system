@@ -1,0 +1,157 @@
+---
+// Renders one component contract (contracts/components/*.contract.json) in plain language.
+// The file is read when the docs are built, so the page cannot drift from the contract.
+// Usage in an .mdx page:  <ContractView file="contracts/components/button.contract.json" />
+// `file` is a path from the repository root. Only contract folders listed in the glob below can be shown.
+interface Named { name: string; description: string }
+interface Contract {
+  name: string; purpose: string; status: 'planned' | 'built';
+  variants: { built: string[]; planned: string[] };
+  parts: Named[];
+  props: { name: string; type: string; allowedValues?: string[]; default?: string | number | boolean | null; required: boolean; description: string }[];
+  states: { name: string; selector: string; description: string }[];
+  tokens: string[];
+  keyboard: { key: string; behaviour: string }[];
+  accessibility: { role: string; accessibleName: string; wcag: string[]; notes: string[] };
+  agent: { mayChange: string[]; mustNotChange: string[] };
+  errors: { code: string; message: string; fix: string }[];
+}
+
+const contracts = import.meta.glob<Contract>(
+  '../../../../{contracts/components,scripts/fixtures/contracts}/*.contract.json',
+  { eager: true, import: 'default' },
+);
+
+const { file } = Astro.props as { file: string };
+const c = contracts[`../../../../${file}`];
+if (!c) throw new Error(
+  `ContractView: no contract at "${file}". Fix: give a path from the repository root that ends in .contract.json, `
+  + `inside contracts/components/ or scripts/fixtures/contracts/. Known: ${Object.keys(contracts).map((k) => k.replace('../../../../', '')).join(', ') || 'none'}.`,
+);
+
+const statusText = c.status === 'built' ? 'Built' : 'Planned, not built yet';
+const defaultText = (v: unknown) => v === undefined ? 'None' : v === null ? 'null' : String(v);
+---
+<div class="ar-contract not-content">
+  <h2 class="ar-contract__title">{c.name}</h2>
+  <p class="ar-contract__status"><span class={`ar-contract__badge ar-contract__badge--${c.status}`}>{statusText}</span></p>
+
+  <section>
+    <h3>What it is for</h3>
+    <p>{c.purpose}</p>
+  </section>
+
+  <section>
+    <h3>Variants</h3>
+    <dl class="ar-contract__pairs">
+      <dt>Built now</dt>
+      <dd>{c.variants.built.length ? c.variants.built.map((v) => <code>{v}</code>) : <span class="ar-muted">None</span>}</dd>
+      <dt>Planned for later (not built)</dt>
+      <dd>{c.variants.planned.length ? c.variants.planned.map((v) => <code>{v}</code>) : <span class="ar-muted">None</span>}</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h3>Parts</h3>
+    {c.parts.length ? (
+      <table><thead><tr><th>Part</th><th>What it is</th></tr></thead>
+        <tbody>{c.parts.map((p) => <tr><td><code>{p.name}</code></td><td>{p.description}</td></tr>)}</tbody></table>
+    ) : <p class="ar-muted">None.</p>}
+  </section>
+
+  <section>
+    <h3>Props</h3>
+    {c.props.length ? (
+      <table><thead><tr><th>Prop</th><th>Type</th><th>Allowed values</th><th>Default</th><th>Required</th><th>What it does</th></tr></thead>
+        <tbody>{c.props.map((p) => (
+          <tr>
+            <td><code>{p.name}</code></td>
+            <td>{p.type}</td>
+            <td>{p.allowedValues?.length ? p.allowedValues.map((v) => <code>{v}</code>) : <span class="ar-muted">Any</span>}</td>
+            <td>{p.default === undefined ? <span class="ar-muted">None</span> : <code>{defaultText(p.default)}</code>}</td>
+            <td>{p.required ? 'Yes' : 'No'}</td>
+            <td>{p.description}</td>
+          </tr>
+        ))}</tbody></table>
+    ) : <p class="ar-muted">None.</p>}
+  </section>
+
+  <section>
+    <h3>States</h3>
+    {c.states.length ? (
+      <table><thead><tr><th>State</th><th>Selector</th><th>What it looks like</th></tr></thead>
+        <tbody>{c.states.map((s) => <tr><td>{s.name}</td><td><code>{s.selector}</code></td><td>{s.description}</td></tr>)}</tbody></table>
+    ) : <p class="ar-muted">None.</p>}
+  </section>
+
+  <section>
+    <h3>Tokens</h3>
+    <p class="ar-muted">The component tokens it styles itself with.</p>
+    {c.tokens.length ? <ul class="ar-contract__tokens">{c.tokens.map((t) => <li><code>{t}</code></li>)}</ul> : <p class="ar-muted">None.</p>}
+  </section>
+
+  <section>
+    <h3>Keyboard</h3>
+    {c.keyboard.length ? (
+      <table><thead><tr><th>Key</th><th>What happens</th></tr></thead>
+        <tbody>{c.keyboard.map((k) => <tr><td><kbd>{k.key}</kbd></td><td>{k.behaviour}</td></tr>)}</tbody></table>
+    ) : <p class="ar-muted">No keyboard behaviour.</p>}
+  </section>
+
+  <section>
+    <h3>Accessibility</h3>
+    <dl class="ar-contract__pairs">
+      <dt>Role</dt><dd><code>{c.accessibility.role}</code></dd>
+      <dt>Accessible name</dt><dd>{c.accessibility.accessibleName}</dd>
+      <dt>WCAG criteria</dt>
+      <dd>{c.accessibility.wcag.length ? c.accessibility.wcag.map((w) => <code>{w}</code>) : <span class="ar-muted">None</span>}</dd>
+    </dl>
+    {c.accessibility.notes.length > 0 && <ul>{c.accessibility.notes.map((n) => <li>{n}</li>)}</ul>}
+  </section>
+
+  <section>
+    <h3>What an agent may and must not change</h3>
+    <div class="ar-contract__columns">
+      <div class="ar-contract__list ar-contract__list--may">
+        <h4>May change</h4>
+        <ul>{c.agent.mayChange.map((m) => <li>{m}</li>)}</ul>
+      </div>
+      <div class="ar-contract__list ar-contract__list--must-not">
+        <h4>Must not change</h4>
+        <ul>{c.agent.mustNotChange.map((m) => <li>{m}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>Errors</h3>
+    {c.errors.length ? (
+      <table><thead><tr><th>Code</th><th>What went wrong</th><th>How to fix it</th></tr></thead>
+        <tbody>{c.errors.map((e) => <tr><td><code>{e.code}</code></td><td>{e.message}</td><td>{e.fix}</td></tr>)}</tbody></table>
+    ) : <p class="ar-muted">None.</p>}
+  </section>
+</div>
+
+<style>
+  .ar-contract { display: grid; gap: var(--ar-space-gap-lg); }
+  .ar-contract * { margin: 0; }
+  .ar-contract section { display: grid; gap: var(--ar-space-gap-sm); }
+  .ar-contract__title { font-size: var(--ar-type-heading-2-font-size); line-height: var(--ar-type-heading-2-line-height); }
+  .ar-contract h3 { font-size: var(--ar-type-heading-4-font-size); line-height: var(--ar-type-heading-4-line-height); padding-block-end: var(--ar-space-gap-xs); border-block-end: thin solid var(--ar-color-border-subtle); }
+  .ar-contract h4 { font-size: var(--ar-type-label-font-size); font-weight: var(--ar-type-label-font-weight); }
+  .ar-contract__badge { display: inline-block; padding: var(--ar-space-inset-sm); border-radius: var(--ar-shape-radius-inline); border: thin solid var(--ar-color-border-default); font-weight: var(--ar-font-weight-semibold); }
+  .ar-contract__badge--built { background: var(--ar-color-feedback-success-background); border-color: var(--ar-color-feedback-success-border); color: var(--ar-color-feedback-success-foreground); }
+  .ar-contract__badge--planned { background: var(--ar-color-feedback-warning-background); border-color: var(--ar-color-feedback-warning-border); color: var(--ar-color-feedback-warning-foreground); }
+  .ar-contract table { inline-size: 100%; border-collapse: collapse; font-size: var(--ar-type-body-sm-font-size); line-height: var(--ar-type-body-sm-line-height); }
+  .ar-contract th, .ar-contract td { text-align: start; vertical-align: top; padding: var(--ar-space-inset-sm); border-block-end: thin solid var(--ar-color-border-subtle); }
+  .ar-contract th { font-weight: var(--ar-font-weight-semibold); color: var(--ar-color-text-secondary); }
+  .ar-contract code, .ar-contract kbd { margin-inline-end: var(--ar-space-gap-xs); }
+  .ar-contract__pairs { display: grid; grid-template-columns: max-content 1fr; gap: var(--ar-space-gap-xs) var(--ar-space-gap-lg); }
+  .ar-contract__pairs dt { color: var(--ar-color-text-secondary); }
+  .ar-contract__tokens { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--ar-space-gap-xs); }
+  .ar-contract ul:not(.ar-contract__tokens) { padding-inline-start: var(--ar-space-inset-lg); }
+  .ar-contract__columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--ar-spacing-24), 1fr)); gap: var(--ar-space-gap-md); }
+  .ar-contract__list { display: grid; gap: var(--ar-space-gap-xs); align-content: start; padding: var(--ar-space-inset-md); border: thin solid var(--ar-color-border-default); border-radius: var(--ar-shape-radius-container); }
+  .ar-contract__list--may { border-color: var(--ar-color-feedback-success-border); }
+  .ar-contract__list--must-not { border-color: var(--ar-color-feedback-danger-border); border-style: dashed; }
+</style>

@@ -139,3 +139,11 @@ To close an entry, change only its Status line to `resolved (YYYY-MM-DD): how it
 - **Gap:** How should `deploy-docs.yml` run `withastro/action` with `path: apps/docs`, given that the lockfile (`package-lock.json`) and the token build (`npm run tokens:build`, which `docs:build` runs first) are at the repository root, not in `apps/docs`?
 - **Why the build could not settle it:** The action's own `action.yml` looks for a lockfile in `path` and stops with "No lockfile found" if there is none, and it runs the install and `npm run build` from `path`. In `apps/docs` that build is `astro build`, which does not build `packages/tokens/dist/tokens.css` first, and `apps/docs/src/lib/tokens.ts` throws without it. The playbook specifies `path apps/docs` and gives no way to reconcile this. Choosing between `path: .` with a build command, an explicit `package-manager` input, or a different deploy workflow is a decision for the person owning the design system. Not verified against a real GitHub run.
 - **Status:** resolved (2026-12-10): Attila chose `path: .` with build command `npm run docs:build` and `out-dir: apps/docs/dist`; written in `.github/workflows/deploy-docs.yml`. Not yet run on GitHub.
+
+### GAP-014: How a contract names its component tokens, and whether they are checked
+
+- **Date:** 2026-12-17
+- **Built:** `contracts/schemas/component.schema.json` (field `tokens`) and `scripts/contracts-lint.mjs`.
+- **Gap:** In what form does a contract list its component tokens (D-004 says only "tokens"), and must `contracts:lint` confirm that each listed token exists in `tokens/components/` and in `packages/tokens/dist/tokens.css`?
+- **Why the build could not settle it:** `tokens/components/` does not exist yet, so there is no example of a component token name. The schema accepts a CSS custom property name such as `--ar-button-primary-background` (pattern `^--ar-[a-z0-9]+(-[a-z0-9]+)*$`) and checks only the format, not that the token exists. The same applies to `accessibility.wcag`, which accepts any criterion number without naming a WCAG version.
+- **Status:** open

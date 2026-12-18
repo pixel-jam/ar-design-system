@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AR component contract",
+  "description": "One contract per component, stored as contracts/components/<name>.contract.json (D-004). The contract is framework-neutral (D-001).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "purpose", "status", "variants", "parts", "props", "states", "tokens", "keyboard", "accessibility", "agent", "errors"],
+  "properties": {
+    "$schema": { "type": "string", "description": "Optional path to this schema, so editors can validate the file." },
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9]*$",
+      "description": "The component name in PascalCase, for example Button."
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "description": "One or two plain sentences: what the component is for and when to use it."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["planned", "built"],
+      "description": "planned = contract only, no code yet. built = code exists and must obey this contract."
+    },
+    "variants": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["built", "planned"],
+      "description": "Variants built now and variants planned for later. Planned variants are not built (AGENTS.md section 7).",
+      "properties": {
+        "built": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 }, "description": "Variant names that exist in code now. Use [] if none." },
+        "planned": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 }, "description": "Variant names planned for later and not built. Use [] if none." }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "description": "The named pieces the component is made of, for example the label and the icon of a button. Use [] if it has one part.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "description"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "description": "Part name." },
+          "description": { "type": "string", "minLength": 1, "description": "What the part is and whether it is optional." }
+        }
+      }
+    },
+    "props": {
+      "type": "array",
+      "description": "The inputs of the component. Use [] if it has none.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "type", "required", "description"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "description": "Prop name." },
+          "type": { "type": "string", "minLength": 1, "description": "The value type in plain words, for example string, boolean or one of a fixed set." },
+          "allowedValues": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 }, "description": "Every allowed value, when the prop takes a fixed set." },
+          "default": { "type": ["string", "number", "boolean", "null"], "description": "The value used when the prop is not given. Leave the field out if there is no default." },
+          "required": { "type": "boolean", "description": "true if the prop must always be given." },
+          "description": { "type": "string", "minLength": 1, "description": "What the prop does." }
+        }
+      }
+    },
+    "states": {
+      "type": "array",
+      "description": "The states the component can be in, for example hover or disabled. Use [] if it has none.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "selector", "description"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "description": "State name." },
+          "selector": { "type": "string", "minLength": 1, "description": "The CSS selector or data attribute that expresses the state, for example :hover or [data-disabled]." },
+          "description": { "type": "string", "minLength": 1, "description": "How the state looks and behaves, including any cue that is not colour alone." }
+        }
+      }
+    },
+    "tokens": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "The component tokens the component uses, as CSS custom property names. Use [] if it has none.",
+      "items": {
+        "type": "string",
+        "pattern": "^--ar-[a-z0-9]+(-[a-z0-9]+)*$",
+        "description": "A component token written as a CSS custom property name, for example --ar-button-primary-background."
+      }
+    },
+    "keyboard": {
+      "type": "array",
+      "description": "Keys the component responds to. Use [] if it has no keyboard behaviour.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "behaviour"],
+        "properties": {
+          "key": { "type": "string", "minLength": 1, "description": "The key or key combination, for example Enter or Shift+Tab." },
+          "behaviour": { "type": "string", "minLength": 1, "description": "What happens when the key is pressed." }
+        }
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "accessibleName", "wcag", "notes"],
+      "description": "What the component must do for assistive technology.",
+      "properties": {
+        "role": { "type": "string", "minLength": 1, "description": "The ARIA role, or the native element that gives it, for example button." },
+        "accessibleName": { "type": "string", "minLength": 1, "description": "The rule that gives the component its accessible name." },
+        "wcag": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "WCAG success criteria the component must meet. Use [] if none apply.",
+          "items": { "type": "string", "pattern": "^[1-4]\\.[0-9]+\\.[0-9]+$", "description": "A WCAG success criterion number such as 2.4.7." }
+        },
+        "notes": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "Further accessibility requirements, one per item. Use [] if none." }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mayChange", "mustNotChange"],
+      "description": "What an AI agent may and must not change when working on this component (AGENTS.md section 7).",
+      "properties": {
+        "mayChange": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "description": "Things an agent is allowed to change. List at least one." },
+        "mustNotChange": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "description": "Things an agent must never change. List at least one." }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "description": "Error messages the component or its checks can produce. Use [] if none.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "message", "fix"],
+        "properties": {
+          "code": { "type": "string", "pattern": "^[A-Z0-9][A-Z0-9_-]*$", "description": "A short upper-case code, for example BUTTON-001." },
+          "message": { "type": "string", "minLength": 1, "description": "What went wrong, in plain words." },
+          "fix": { "type": "string", "minLength": 1, "description": "The exact step that fixes it." }
+        }
+      }
+    }
+  }
+}

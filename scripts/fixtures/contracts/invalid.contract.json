@@ -1,0 +1,19 @@
+{
+  "name": "sample",
+  "status": "ready",
+  "colour": "red",
+  "variants": { "built": ["primary", "primary"], "planned": [] },
+  "parts": [],
+  "props": [
+    { "name": "label", "required": true, "description": "The visible text." },
+    { "name": "label", "type": "string", "required": "yes", "description": "Duplicate name." }
+  ],
+  "states": [],
+  "tokens": ["sample-background"],
+  "keyboard": [],
+  "accessibility": { "role": "button", "accessibleName": "The label.", "wcag": ["AA"], "notes": [] },
+  "agent": { "mayChange": [], "mustNotChange": ["This contract"] },
+  "errors": [
+    { "code": "SAMPLE-001", "message": "No label." }
+  ]
+}
