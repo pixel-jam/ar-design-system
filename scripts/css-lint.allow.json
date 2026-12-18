@@ -1,0 +1,29 @@
+{
+  "allow": [
+    {
+      "file": "apps/docs/src/styles/docs.css",
+      "text": "var(--ar-spacing-1) * 25",
+      "reason": "docs-only layout dimension, no component uses it"
+    },
+    {
+      "file": "apps/docs/src/styles/docs.css",
+      "text": "var(--ar-spacing-16) * 4",
+      "reason": "docs-only layout dimension, no component uses it"
+    },
+    {
+      "file": "apps/docs/src/styles/docs.css",
+      "text": "var(--ar-spacing-16) * 2",
+      "reason": "docs-only layout dimension, no component uses it"
+    },
+    {
+      "file": "apps/docs/src/styles/docs.css",
+      "text": "var(--ar-spacing-16) * 3",
+      "reason": "docs-only layout dimension, no component uses it"
+    },
+    {
+      "file": "apps/docs/src/styles/docs.css",
+      "text": "var(--ar-spacing-16) * 8",
+      "reason": "docs-only layout dimension, no component uses it"
+    }
+  ]
+}

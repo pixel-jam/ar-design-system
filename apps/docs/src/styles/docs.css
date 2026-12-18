@@ -55,12 +55,13 @@
   --sl-line-height-headings: var(--ar-line-height-snug);
 }
 
-/* Docs-only sizes. Derived from the 4 px spacing base (--ar-spacing-1) so no raw px lives here:
-   25 x 4 = 100 (colour swatch column), 20 x 4 = 80 (radius shape). */
+/* Docs-only sizes. Built from spacing tokens so no raw px lives here. The radius shape is
+   --ar-spacing-20 (80); the colour swatch column is 25 x --ar-spacing-1 (100), allowed in
+   scripts/css-lint.allow.json (docs-only layout dimension, no component uses it). */
 :root {
   --docs-swatch-width: calc(var(--ar-spacing-1) * 25);
   --docs-swatch-height: var(--docs-swatch-width); /* the swatch is square; its height is the card's minimum height */
-  --docs-radius-box-size: calc(var(--ar-spacing-1) * 20);
+  --docs-radius-box-size: var(--ar-spacing-20);
 }
 
 /* ---------- examples ---------- */
@@ -161,7 +162,7 @@ p + .ar-example { margin-top: var(--ar-spacing-12); }
 
 /* ---------- spacing ---------- */
 .ar-scale { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--ar-spacing-2); }
-.ar-scale__row { display: grid; grid-template-columns: calc(var(--ar-spacing-16) * 2) calc(var(--ar-spacing-16) * 1) 1fr; align-items: center; gap: var(--ar-spacing-4); margin: 0; }
+.ar-scale__row { display: grid; grid-template-columns: calc(var(--ar-spacing-16) * 2) var(--ar-spacing-16) 1fr; align-items: center; gap: var(--ar-spacing-4); margin: 0; }
 .ar-scale__value { color: var(--ar-color-text-secondary); }
 .ar-scale__bar { display: block; block-size: var(--ar-spacing-4); background: var(--ar-color-action-primary-background); border-radius: var(--ar-radius-sm); }
 

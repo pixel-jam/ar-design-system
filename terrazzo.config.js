@@ -1,26 +1,16 @@
 // Terrazzo config: reads the resolver, lints the tokens, writes --ar- CSS variables.
 // Run with: npx tz check   (lint)   or   npx tz build   (lint + build)
+import { readFileSync } from 'node:fs';
 import { defineConfig } from '@terrazzo/cli';
 import css from '@terrazzo/plugin-css';
 
-// Every text-on-surface pair, checked at WCAG AA (4.5:1).
-const surfaces = ['surface.page', 'surface.raised', 'surface.subtle'];
-const pairs = [
-  ...['text.primary', 'text.secondary', 'text.muted', 'text.link'].flatMap((fg) =>
-    surfaces.map((bg) => ({ foreground: `color.${fg}`, background: `color.${bg}` }))),
-  { foreground: 'color.text.inverse', background: 'color.surface.inverse' },
-  ...['text.link-hover', 'text.link-active', 'text.error'].flatMap((fg) =>
-    surfaces.map((bg) => ({ foreground: `color.${fg}`, background: `color.${bg}` }))),
-  { foreground: 'color.text.primary', background: 'color.input.background' },
-  { foreground: 'color.text.error', background: 'color.input.background' },
-  { foreground: 'color.input.placeholder', background: 'color.input.background' },
-  ...['background', 'background-hover', 'background-active'].flatMap((state) => [
-    { foreground: 'color.action.primary.foreground', background: `color.action.primary.${state}` },
-    { foreground: 'color.action.secondary.foreground', background: `color.action.secondary.${state}` },
-  ]),
-  ...['success', 'warning', 'danger'].map((kind) => ({
-    foreground: `color.feedback.${kind}.foreground`, background: `color.feedback.${kind}.background` })),
-];
+// The contrast pairs live in tokens/contrast-pairs.json (one list for Terrazzo, the rulebook lint and the docs).
+// Terrazzo checks WCAG AA text (4.5:1) in the default theme, so it takes the pairs whose min is 4.5.
+// The 3:1 non-text pairs (borders, focus ring) are measured by scripts/tokens-lint.mjs, in both themes.
+const contrastFile = JSON.parse(readFileSync(new URL('./tokens/contrast-pairs.json', import.meta.url), 'utf8'));
+const pairs = contrastFile.pairs
+  .filter((p) => p.min === 4.5)
+  .map((p) => ({ foreground: `color.${p.foreground}`, background: `color.${p.background}` }));
 
 // Tier 1 primitives hold raw values and are self-describing; descriptions are required on tier 2 roles.
 // Tier 2 roles that are the same in every theme: written once on :root, not repeated for dark.

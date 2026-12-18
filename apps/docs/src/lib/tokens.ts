@@ -3,6 +3,7 @@
 // the docs cannot drift from what the build produced. Run `npm run tokens:build` first
 // (the root docs:dev and docs:build scripts do this for you).
 import css from '@ar/tokens/tokens.css?raw';
+import pairsFile from '../../../../tokens/contrast-pairs.json';
 
 export type Theme = 'light' | 'dark';
 type Decl = { value: string; description?: string };
@@ -65,28 +66,29 @@ export const contrast = (a: string, b: string) => {
   return (hi + 0.05) / (lo + 0.05);
 };
 
-/** What each colour role is measured against, and the minimum that applies (null = ratio only). */
+/** One entry of tokens/contrast-pairs.json: roles are written without the `color.` prefix. */
+type ContrastPair = { foreground: string; background: string; min: number };
+const pairs: ContrastPair[] = pairsFile.pairs;
+const cssName = (role: string) => `${PREFIX}color-${role.replace(/\./g, '-')}`;
+
+/**
+ * What each colour role is measured against, and the minimum that applies (null = ratio only).
+ * Read from tokens/contrast-pairs.json, the same list Terrazzo and the rulebook lint use.
+ *  - A role that is the foreground of a pair uses the first pair listed for it.
+ *  - A role that is the background of one pair only (a button or feedback fill) uses that pair.
+ *  - A role that is the background of several pairs (a surface) is shown against the first, ratio only.
+ *  - A feedback border (no pair) is shown against its own foreground, ratio only, as it always was.
+ *  - Any other role in no pair is shown against the page surface, ratio only.
+ */
 function counterpart(role: string): { against: string; min: number | null } {
-  const n = role.slice(`${PREFIX}color-`.length);
-  const c = (x: string) => `${PREFIX}color-${x}`;
-  if (n === 'text-inverse') return { against: c('surface-inverse'), min: 4.5 };
-  if (n.startsWith('text-')) return { against: c('surface-page'), min: 4.5 };
-  if (n === 'surface-inverse') return { against: c('text-inverse'), min: null };
-  if (n.startsWith('surface-')) return { against: c('text-primary'), min: null };
-  if (n === 'border-strong' || n === 'focus-ring') return { against: c('surface-page'), min: 3 };
-  if (n.startsWith('border-')) return { against: c('surface-page'), min: null };
-  const action = /^action-(primary|secondary)-(.+)$/.exec(n);
-  if (action) {
-    const [, kind, part] = action;
-    if (part === 'border') return { against: c('surface-page'), min: null };
-    return { against: c(`action-${kind}-${part === 'foreground' ? 'background' : 'foreground'}`), min: 4.5 };
-  }
-  const fb = /^feedback-(\w+)-(foreground|background|border)$/.exec(n);
-  if (fb) {
-    const [, kind, part] = fb;
-    return { against: c(`feedback-${kind}-${part === 'foreground' ? 'background' : 'foreground'}`), min: part === 'border' ? null : 4.5 };
-  }
-  return { against: c('surface-page'), min: null };
+  const asForeground = pairs.filter((p) => cssName(p.foreground) === role);
+  if (asForeground.length) return { against: cssName(asForeground[0].background), min: asForeground[0].min };
+  const asBackground = pairs.filter((p) => cssName(p.background) === role);
+  if (asBackground.length === 1) return { against: cssName(asBackground[0].foreground), min: asBackground[0].min };
+  if (asBackground.length) return { against: cssName(asBackground[0].foreground), min: null };
+  const fb = /^--ar-color-feedback-(\w+)-border$/.exec(role);
+  if (fb) return { against: `${PREFIX}color-feedback-${fb[1]}-foreground`, min: null };
+  return { against: `${PREFIX}color-surface-page`, min: null };
 }
 
 export type ThemeValue = {

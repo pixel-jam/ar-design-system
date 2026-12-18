@@ -166,32 +166,10 @@ if (!semanticLight || !semanticDark) {
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   };
   const ratio = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
-  const TEXT = 4.5, UI = 3;
-  const pairs = [
-    ['text.primary', 'surface.page', TEXT], ['text.primary', 'surface.raised', TEXT], ['text.primary', 'surface.subtle', TEXT],
-    ['text.secondary', 'surface.page', TEXT], ['text.secondary', 'surface.raised', TEXT], ['text.secondary', 'surface.subtle', TEXT],
-    ['text.muted', 'surface.page', TEXT], ['text.muted', 'surface.raised', TEXT], ['text.muted', 'surface.subtle', TEXT],
-    ['text.link', 'surface.page', TEXT], ['text.link', 'surface.raised', TEXT], ['text.link', 'surface.subtle', TEXT],
-    ['text.inverse', 'surface.inverse', TEXT],
-    ['text.link-hover', 'surface.page', TEXT], ['text.link-hover', 'surface.raised', TEXT], ['text.link-hover', 'surface.subtle', TEXT],
-    ['text.link-active', 'surface.page', TEXT], ['text.link-active', 'surface.raised', TEXT], ['text.link-active', 'surface.subtle', TEXT],
-    ['text.error', 'surface.page', TEXT], ['text.error', 'surface.raised', TEXT], ['text.error', 'surface.subtle', TEXT],
-    ['text.error', 'input.background', TEXT], ['text.primary', 'input.background', TEXT], ['input.placeholder', 'input.background', TEXT],
-    ['action.primary.foreground', 'action.primary.background', TEXT],
-    ['action.primary.foreground', 'action.primary.background-hover', TEXT],
-    ['action.primary.foreground', 'action.primary.background-active', TEXT],
-    ['action.secondary.foreground', 'action.secondary.background', TEXT],
-    ['action.secondary.foreground', 'action.secondary.background-hover', TEXT],
-    ['action.secondary.foreground', 'action.secondary.background-active', TEXT],
-    ['feedback.success.foreground', 'feedback.success.background', TEXT],
-    ['feedback.warning.foreground', 'feedback.warning.background', TEXT],
-    ['feedback.danger.foreground', 'feedback.danger.background', TEXT],
-    ['border.strong', 'surface.page', UI], ['border.strong', 'surface.raised', UI],
-    ['input.border', 'input.background', UI], ['input.border', 'surface.page', UI], ['input.border', 'surface.raised', UI],
-    ['input.border-hover', 'input.background', UI],
-    ['input.border-invalid', 'input.background', UI], ['input.border-invalid', 'surface.page', UI], ['input.border-invalid', 'surface.raised', UI],
-    ['focus.ring', 'surface.page', UI], ['focus.ring', 'surface.raised', UI],
-  ];
+  // The pair list is shared with terrazzo.config.js and the docs: tokens/contrast-pairs.json.
+  const pairsFile = join(TOKENS, 'contrast-pairs.json');
+  const pairsJson = existsSync(pairsFile) ? load(pairsFile) : null;
+  const pairs = (pairsJson?.pairs ?? []).map((p) => [p.foreground, p.background, p.min]);
   const fail = [], gap = [];
   let checked = 0;
   for (const [theme, map] of Object.entries(themes)) {
@@ -206,7 +184,8 @@ if (!semanticLight || !semanticDark) {
       if (c < min) fail.push(`${theme}: ${fg} on ${bg} is ${c.toFixed(2)}:1, needs ${min}:1`);
     }
   }
-  if (!semanticLight && !semanticDark) report('contrast', 'not-checked', ['no theme files to measure']);
+  if (!pairsJson?.pairs?.length) report('contrast', 'gap', ['tokens/contrast-pairs.json is missing or has no pairs']);
+  else if (!semanticLight && !semanticDark) report('contrast', 'not-checked', ['no theme files to measure']);
   else report('contrast', fail.length ? 'fail' : gap.length ? 'gap' : 'pass', [...fail, ...gap]);
 }
 
