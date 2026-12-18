@@ -50,7 +50,7 @@ To close an entry, change only its Status line to `resolved (YYYY-MM-DD): how it
 - **Built:** `terrazzo.config.js` (`a11y/min-contrast`) and `scripts/tokens-lint.mjs` rule 9, both run by `npm run check`.
 - **Gap:** Which tool is the authority for contrast in each theme, and should the pairs be defined in one place?
 - **Why the build could not settle it:** Terrazzo's `tz check` is described in `scripts/check.mjs` as measuring the default (light) theme only, and its pair list has no border or focus pairs. The rulebook lint measures both themes and adds `border.strong` and `focus.ring` at 3:1. Dark text contrast therefore rests on the hand-written lint. The two pair lists are maintained separately, so they can drift. `apps/docs/src/lib/tokens.ts` (`counterpart`) holds a third copy of which role is measured against which.
-- **Status:** open
+- **Status:** resolved (2026-12-18): the pairs now live once, in `tokens/contrast-pairs.json`, read by `terrazzo.config.js` (pairs at 4.5:1, default theme), `scripts/tokens-lint.mjs` (all pairs, light and dark) and `apps/docs/src/lib/tokens.ts` (counterpart per role). Authority: Terrazzo for text in the default theme, the rulebook lint for text and 3:1 pairs in both themes, so dark text contrast is checked by the lint only.
 
 ### GAP-003: Docs colour swatch card layout could only be specified through screenshots
 
@@ -66,7 +66,7 @@ To close an entry, change only its Status line to `resolved (YYYY-MM-DD): how it
 - **Built:** `--docs-swatch-width`, `--docs-swatch-height` and `--docs-radius-box-size` in `apps/docs/src/styles/docs.css`. Each is `calc(var(--ar-spacing-1) * N)` (N = 25 and 20) so that no raw px appears.
 - **Gap:** Where do sizes that no design token covers belong, such as a 100 px swatch width, an 80 px radius preview, and the multiples used in `calc(var(--ar-spacing-16) * N)` for grid columns?
 - **Why the build could not settle it:** `AGENTS.md` and `tokens:lint` apply the no-raw-values rule to token JSON only. Nothing lints CSS or Astro files. The `--docs-*` properties are neither tier 1, 2 nor 3 tokens, and the multipliers are arbitrary. Related: there is no border-width or outline-width token, so `docs.css` uses the `thin` keyword for borders and `--ar-spacing-1` for the focus outline width and offset.
-- **Status:** open
+- **Status:** resolved (2026-12-18): `scripts/css-lint.mjs` (step `css lint` in `npm run check`) now lints `.css`, `.astro` and `.tsx` files for raw values and unknown `--ar-` names, including a token multiplied by a raw number. Sizes with a token use it (`--ar-spacing-20`, `--ar-spacing-16`). The five docs-only dimensions with no token (100, 128, 192, 256 and 512 px) are in `scripts/css-lint.allow.json` with the reason "docs-only layout dimension, no component uses it". Still open: the `thin` border keyword and the docs focus outline, which still use `--ar-spacing-1`.
 
 ### GAP-005: `docs:dev` and `docs:build` were stand-ins before the docs app existed
 
