@@ -2,7 +2,7 @@
   "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
   "version": "2025.10",
   "name": "AR Design System",
-  "description": "Resolves tier 1 primitives, then the brand modifier, then the theme modifier (tier 2).",
+  "description": "Resolves tier 1 primitives, then the shared tier 2 roles, then the brand modifier, the theme modifier (tier 2 colour) and the motion modifier.",
   "sets": {
     "primitives": {
       "description": "Tier 1 primitives.",
@@ -21,6 +21,17 @@
         },
         {
           "$ref": "./primitives/motion.json"
+        },
+        {
+          "$ref": "./primitives/border.json"
+        }
+      ]
+    },
+    "semantic-shared": {
+      "description": "Tier 2 roles that are the same in every theme.",
+      "sources": [
+        {
+          "$ref": "./semantic/shared.json"
         }
       ]
     }
@@ -48,6 +59,18 @@
           }
         ]
       }
+    },
+    "motion": {
+      "description": "Motion preference. Reduced makes the motion durations instant.",
+      "default": "normal",
+      "contexts": {
+        "normal": [],
+        "reduced": [
+          {
+            "$ref": "./semantic/motion-reduced.json"
+          }
+        ]
+      }
     }
   },
   "resolutionOrder": [
@@ -55,10 +78,16 @@
       "$ref": "#/sets/primitives"
     },
     {
+      "$ref": "#/sets/semantic-shared"
+    },
+    {
       "$ref": "#/modifiers/brand"
     },
     {
       "$ref": "#/modifiers/theme"
+    },
+    {
+      "$ref": "#/modifiers/motion"
     }
   ]
 }

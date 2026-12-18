@@ -1,0 +1,19 @@
+{
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "feedback": {
+        "$value": "{duration.instant}",
+        "$description": "Feedback duration when the user asks for reduced motion: instant."
+      },
+      "transition": {
+        "$value": "{duration.instant}",
+        "$description": "Transition duration when the user asks for reduced motion: instant."
+      },
+      "emphasis": {
+        "$value": "{duration.instant}",
+        "$description": "Emphasis duration when the user asks for reduced motion: instant."
+      }
+    }
+  }
+}

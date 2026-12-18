@@ -36,5 +36,33 @@
         "unit": "ms"
       }
     }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "$description": "Easing curves.",
+    "out": {
+      "$value": [
+        0,
+        0,
+        0.2,
+        1
+      ]
+    },
+    "in": {
+      "$value": [
+        0.4,
+        0,
+        1,
+        1
+      ]
+    },
+    "in-out": {
+      "$value": [
+        0.4,
+        0,
+        0.2,
+        1
+      ]
+    }
   }
 }

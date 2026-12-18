@@ -1,0 +1,29 @@
+{
+  "border-width": {
+    "$description": "Line weights for borders and outlines.",
+    "thin": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      }
+    },
+    "medium": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    }
+  },
+  "border-style": {
+    "$type": "strokeStyle",
+    "$description": "Border line styles.",
+    "solid": {
+      "$value": "solid"
+    },
+    "dashed": {
+      "$value": "dashed"
+    }
+  }
+}
