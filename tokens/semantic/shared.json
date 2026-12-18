@@ -1,0 +1,293 @@
+{
+  "focus": {
+    "$type": "dimension",
+    "ring-width": {
+      "$value": "{border-width.medium}",
+      "$description": "Thickness of the keyboard focus ring."
+    },
+    "ring-offset": {
+      "$value": "{spacing.1}",
+      "$description": "Gap between an element and its focus ring. The ring follows the element radius."
+    }
+  },
+  "shape": {
+    "border-width": {
+      "$type": "dimension",
+      "default": {
+        "$value": "{border-width.thin}",
+        "$description": "Resting border width."
+      },
+      "emphasis": {
+        "$value": "{border-width.medium}",
+        "$description": "Emphasised border width, used as a cue that is not colour alone, such as an invalid input."
+      }
+    },
+    "border-style": {
+      "$type": "strokeStyle",
+      "default": {
+        "$value": "{border-style.solid}",
+        "$description": "Normal border style."
+      },
+      "disabled": {
+        "$value": "{border-style.dashed}",
+        "$description": "Border style of disabled controls, a cue that is not colour alone."
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "inline": {
+        "$value": "{radius.sm}",
+        "$description": "Corner radius of inline elements such as links."
+      },
+      "control": {
+        "$value": "{radius.lg}",
+        "$description": "Corner radius of buttons and inputs."
+      },
+      "container": {
+        "$value": "{radius.xl}",
+        "$description": "Corner radius of cards and containers."
+      },
+      "pill": {
+        "$value": "{radius.full}",
+        "$description": "Fully rounded ends."
+      }
+    }
+  },
+  "size": {
+    "icon": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{spacing.4}",
+        "$description": "Small icon box."
+      },
+      "md": {
+        "$value": "{spacing.5}",
+        "$description": "Medium icon box."
+      },
+      "lg": {
+        "$value": "{spacing.6}",
+        "$description": "Large icon box."
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "gap": {
+      "xs": {
+        "$value": "{spacing.1}",
+        "$description": "Space between an icon and its label."
+      },
+      "sm": {
+        "$value": "{spacing.2}",
+        "$description": "Space between inline items."
+      },
+      "md": {
+        "$value": "{spacing.4}",
+        "$description": "Space between stacked items."
+      },
+      "lg": {
+        "$value": "{spacing.6}",
+        "$description": "Space between sections."
+      }
+    },
+    "inset": {
+      "sm": {
+        "$value": "{spacing.2}",
+        "$description": "Compact padding inside a component."
+      },
+      "md": {
+        "$value": "{spacing.4}",
+        "$description": "Default padding inside a component."
+      },
+      "lg": {
+        "$value": "{spacing.6}",
+        "$description": "Roomy padding, such as inside a card."
+      }
+    }
+  },
+  "type": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": {
+        "$value": "{font-family.sans}",
+        "$description": "Default font stack."
+      },
+      "mono": {
+        "$value": "{font-family.mono}",
+        "$description": "Monospace font stack."
+      }
+    },
+    "body": {
+      "md": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.md}",
+          "$description": "Font size for default body text and input text."
+        },
+        "font-weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.regular}",
+          "$description": "Font weight for default body text and input text."
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{line-height.normal}",
+          "$description": "Line height for default body text and input text."
+        }
+      },
+      "sm": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.sm}",
+          "$description": "Font size for secondary body text."
+        },
+        "font-weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.regular}",
+          "$description": "Font weight for secondary body text."
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{line-height.normal}",
+          "$description": "Line height for secondary body text."
+        }
+      }
+    },
+    "caption": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{font-size.xs}",
+        "$description": "Font size for captions, helper text and error messages."
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{font-weight.regular}",
+        "$description": "Font weight for captions, helper text and error messages."
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{line-height.snug}",
+        "$description": "Line height for captions, helper text and error messages."
+      }
+    },
+    "label": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{font-size.sm}",
+        "$description": "Font size for button and input labels."
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{font-weight.medium}",
+        "$description": "Font weight for button and input labels."
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{line-height.snug}",
+        "$description": "Line height for button and input labels."
+      }
+    },
+    "heading": {
+      "1": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.3xl}",
+          "$description": "Font size for heading level 1."
+        },
+        "font-weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.bold}",
+          "$description": "Font weight for heading level 1."
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{line-height.tight}",
+          "$description": "Line height for heading level 1."
+        }
+      },
+      "2": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.2xl}",
+          "$description": "Font size for heading level 2."
+        },
+        "font-weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.semibold}",
+          "$description": "Font weight for heading level 2."
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{line-height.tight}",
+          "$description": "Line height for heading level 2."
+        }
+      },
+      "3": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.xl}",
+          "$description": "Font size for heading level 3."
+        },
+        "font-weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.semibold}",
+          "$description": "Font weight for heading level 3."
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{line-height.snug}",
+          "$description": "Line height for heading level 3."
+        }
+      },
+      "4": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font-size.lg}",
+          "$description": "Font size for heading level 4."
+        },
+        "font-weight": {
+          "$type": "fontWeight",
+          "$value": "{font-weight.semibold}",
+          "$description": "Font weight for heading level 4."
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{line-height.snug}",
+          "$description": "Line height for heading level 4."
+        }
+      }
+    }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "feedback": {
+        "$value": "{duration.fast}",
+        "$description": "Hover and pressed feedback."
+      },
+      "transition": {
+        "$value": "{duration.normal}",
+        "$description": "State changes and small reveals."
+      },
+      "emphasis": {
+        "$value": "{duration.slow}",
+        "$description": "Larger reveals and emphasis."
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "standard": {
+        "$value": "{easing.in-out}",
+        "$description": "Changes of state while staying on screen."
+      },
+      "enter": {
+        "$value": "{easing.out}",
+        "$description": "Things arriving."
+      },
+      "exit": {
+        "$value": "{easing.in}",
+        "$description": "Things leaving."
+      }
+    }
+  }
+}

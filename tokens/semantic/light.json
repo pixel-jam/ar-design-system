@@ -21,6 +21,18 @@
       "link": {
         "$value": "{color.accent.700}",
         "$description": "Inline link text."
+      },
+      "error": {
+        "$value": "{color.red.700}",
+        "$description": "Error message text on page surfaces."
+      },
+      "link-hover": {
+        "$value": "{color.accent.800}",
+        "$description": "Inline link text on hover."
+      },
+      "link-active": {
+        "$value": "{color.accent.900}",
+        "$description": "Inline link text while pressed."
       }
     },
     "surface": {
@@ -95,6 +107,20 @@
           "$value": "{color.neutral.300}",
           "$description": "Secondary action outline."
         }
+      },
+      "disabled": {
+        "background": {
+          "$value": "{color.neutral.200}",
+          "$description": "Disabled action fill."
+        },
+        "foreground": {
+          "$value": "{color.neutral.500}",
+          "$description": "Text and icons on a disabled action."
+        },
+        "border": {
+          "$value": "{color.neutral.400}",
+          "$description": "Disabled action outline, drawn dashed."
+        }
       }
     },
     "focus": {
@@ -145,6 +171,40 @@
           "$value": "{color.red.800}",
           "$description": "Danger or error message text and icon."
         }
+      }
+    },
+    "input": {
+      "background": {
+        "$value": "{color.white}",
+        "$description": "Input fill."
+      },
+      "border": {
+        "$value": "{color.neutral.500}",
+        "$description": "Resting input border; meets 3:1 against the input fill and the surface."
+      },
+      "border-hover": {
+        "$value": "{color.neutral.600}",
+        "$description": "Input border on hover."
+      },
+      "border-invalid": {
+        "$value": "{color.red.600}",
+        "$description": "Border of an input whose value is invalid; used with the emphasis border width and an error message."
+      },
+      "placeholder": {
+        "$value": "{color.neutral.500}",
+        "$description": "Placeholder text inside an input; meets 4.5:1 against the input fill."
+      },
+      "background-disabled": {
+        "$value": "{color.neutral.100}",
+        "$description": "Disabled input fill."
+      },
+      "border-disabled": {
+        "$value": "{color.neutral.400}",
+        "$description": "Disabled input border, drawn dashed."
+      },
+      "foreground-disabled": {
+        "$value": "{color.neutral.500}",
+        "$description": "Text inside a disabled input."
       }
     }
   }

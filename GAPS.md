@@ -82,7 +82,7 @@ To close an entry, change only its Status line to `resolved (YYYY-MM-DD): how it
 - **Built:** `color.focus.ring` in `tokens/semantic/*.json`, and the focus style on the theme switch in `docs.css`.
 - **Gap:** What is the full focus specification: indicator width, offset, shape (does it follow the element's radius?), when it shows (`:focus` or `:focus-visible`), and focus order and focus management for composite or overlay components?
 - **Why the build could not settle it:** Only a colour exists. The docs theme switch borrows `--ar-spacing-1` for width and offset, which is not a stated rule. No component exists to define focus order.
-- **Status:** open
+- **Status:** resolved (2026-12-18) for the focus indicator: width and offset are `focus.ring-width` (2px) and `focus.ring-offset` (4px) in `tokens/semantic/shared.json`, the colour is `color.focus.ring`, and the ring follows the component radius (`shape.radius.*`) and shows on keyboard focus only (`:focus-visible`), as D-006 states. Still open: focus order and focus management for composite or overlay components.
 
 ### GAP-007: No error, empty, loading or disabled states are defined anywhere
 
@@ -90,7 +90,7 @@ To close an entry, change only its Status line to `resolved (YYYY-MM-DD): how it
 - **Built:** `color.feedback.{success,warning,danger}` roles and `color.text.muted` (described as covering "disabled labels") in `tokens/semantic/*.json`.
 - **Gap:** How is each of these states expressed: invalid input with its message, a list or table that comes back empty, loading, and disabled controls (background, border, text, pointer behaviour)? What do the feedback roles apply to?
 - **Why the build could not settle it:** The tokens give feedback colours but no disabled fill or border roles. No component, pattern or docs page defines when or where the feedback colours are used. The `muted` description mentions disabled labels, but no contrast requirement or disabled rule exists.
-- **Status:** open
+- **Status:** resolved (2026-12-18) for disabled and error styling: disabled roles are `color.action.disabled.*` and `color.input.*-disabled` in `tokens/semantic/light.json` and `dark.json`, with the dashed border `shape.border-style.disabled` as the cue that is not colour alone; error roles are `color.text.error`, `color.input.border-invalid` and the `shape.border-width.emphasis` width, in the same files and `shared.json`. Still open: how empty and loading states are expressed (D-006 limits them to Card and Input; no tokens exist for them), disabled pointer behaviour, and what the `color.feedback.*` roles apply to.
 
 ### GAP-008: Motion has durations only
 
@@ -98,7 +98,7 @@ To close an entry, change only its Status line to `resolved (YYYY-MM-DD): how it
 - **Built:** `tokens/primitives/motion.json` (`duration.instant`, `fast`, `normal`, `slow`, `slower`). The only consumer is `transition: background var(--ar-duration-fast)` in `docs.css`.
 - **Gap:** What are the easing curves, which properties may animate, which duration applies to which kind of change, and how is `prefers-reduced-motion` handled?
 - **Why the build could not settle it:** No easing tokens, motion roles (tier 2), or reduced-motion rule exist. The docs transition has no easing and no reduced-motion handling.
-- **Status:** open
+- **Status:** resolved (2026-12-18) for easing, duration roles and reduced motion: `motion.easing.{standard,enter,exit}` and `motion.duration.{feedback,transition,emphasis}` in `tokens/semantic/shared.json`; reduced motion is one rule, the `motion` modifier in `tokens/ar.resolver.json` with `tokens/semantic/motion-reduced.json`, built as a single `prefers-reduced-motion` block in `tokens.css`. Still open: which properties may animate, and the docs transition in `docs.css`, which still uses a primitive duration with no easing or reduced-motion handling.
 
 ### GAP-009: Semantic tier exists for colour only
 
@@ -106,7 +106,7 @@ To close an entry, change only its Status line to `resolved (YYYY-MM-DD): how it
 - **Built:** `tokens/semantic/light.json` and `dark.json` contain only `color.*`. Spacing, radius, typography and motion exist as primitives. `docs.css` consumes primitives such as `--ar-spacing-3` and `--ar-radius-lg` directly.
 - **Gap:** Do spacing, radius, type and motion get semantic roles (tier 2), and may components or docs use tier 1 primitives directly for those categories?
 - **Why the build could not settle it:** `AGENTS.md` says semantic tokens alias primitives and component tokens alias semantic tokens, but no semantic role exists for these categories, so a tier-3 component token cannot alias one. `tokens/components/` does not exist, so the component-tier lint rule currently reports `not-checked`.
-- **Status:** open
+- **Status:** resolved (2026-12-18) for the roles: semantic roles now exist for spacing (`space.gap.*`, `space.inset.*`), radius (`shape.radius.*`), type (`type.*`) and motion (`motion.*`) in `tokens/semantic/shared.json`, so component tokens can alias them. Still open: whether `docs.css` and the docs app may keep using tier 1 primitives directly.
 
 ### GAP-010: Typography is a set of separate primitives with no composed styles
 
@@ -114,7 +114,7 @@ To close an entry, change only its Status line to `resolved (YYYY-MM-DD): how it
 - **Built:** `tokens/primitives/typography.json` (font-family, font-size, font-weight, line-height) and `TypeScale.astro`.
 - **Gap:** Which size, weight and line height go together for each text role (body, caption, headings)? Why are font sizes in `rem` while spacing and radius are in `px`? Is the system font stack final, and is a web font expected?
 - **Why the build could not settle it:** The tokens are independent lists, and no composite or role ties them together. `docs.css` pairs them by hand (for example, `--sl-text-h1` to `font-size-4xl`). The unit difference is visible in the JSON but never explained.
-- **Status:** open
+- **Status:** resolved (2026-12-18) for how size, weight and line height go together: the roles `type.body.{md,sm}`, `type.caption`, `type.label` and `type.heading.{1,2,3,4}` (each with `font-size`, `font-weight`, `line-height`) and `type.family.{sans,mono}` in `tokens/semantic/shared.json`. Still open: why font sizes are in rem while spacing and radius are in px, and whether the system font stack is final or a web font is expected.
 
 ### GAP-011: Initial theme selection and persistence are unspecified
 
@@ -130,7 +130,7 @@ To close an entry, change only its Status line to `resolved (YYYY-MM-DD): how it
 - **Built:** The repository skeleton: `contracts/schemas/.gitkeep`, `tokens/brands/core/.gitkeep`, and a `brand` modifier in `tokens/ar.resolver.json` whose only context, `core`, is empty.
 - **Gap:** What is a component contract (props, states, slots, keyboard behaviour, accessibility requirements), what format does it use, and where does it live? What are the breakpoints, container widths, elevation, z-index and icon sizing rules? What does a second brand override?
 - **Why the build could not settle it:** None of these exist yet. `contracts/schemas/` is empty, no components exist, and the docs layout uses Starlight's own breakpoints, with swatch cards stating "no breakpoint is used" in a CSS comment.
-- **Status:** open
+- **Status:** resolved (2026-12-18) for icon sizes only: `size.icon.{sm,md,lg}` (16, 20, 24 px, aliasing spacing) in `tokens/semantic/shared.json`. Still open: everything else in the Gap line.
 
 ### GAP-013: The playbook's deploy-docs workflow cannot be written as specified for this repository
 

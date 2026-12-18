@@ -173,6 +173,10 @@ if (!semanticLight || !semanticDark) {
     ['text.muted', 'surface.page', TEXT], ['text.muted', 'surface.raised', TEXT], ['text.muted', 'surface.subtle', TEXT],
     ['text.link', 'surface.page', TEXT], ['text.link', 'surface.raised', TEXT], ['text.link', 'surface.subtle', TEXT],
     ['text.inverse', 'surface.inverse', TEXT],
+    ['text.link-hover', 'surface.page', TEXT], ['text.link-hover', 'surface.raised', TEXT], ['text.link-hover', 'surface.subtle', TEXT],
+    ['text.link-active', 'surface.page', TEXT], ['text.link-active', 'surface.raised', TEXT], ['text.link-active', 'surface.subtle', TEXT],
+    ['text.error', 'surface.page', TEXT], ['text.error', 'surface.raised', TEXT], ['text.error', 'surface.subtle', TEXT],
+    ['text.error', 'input.background', TEXT], ['text.primary', 'input.background', TEXT], ['input.placeholder', 'input.background', TEXT],
     ['action.primary.foreground', 'action.primary.background', TEXT],
     ['action.primary.foreground', 'action.primary.background-hover', TEXT],
     ['action.primary.foreground', 'action.primary.background-active', TEXT],
@@ -183,6 +187,9 @@ if (!semanticLight || !semanticDark) {
     ['feedback.warning.foreground', 'feedback.warning.background', TEXT],
     ['feedback.danger.foreground', 'feedback.danger.background', TEXT],
     ['border.strong', 'surface.page', UI], ['border.strong', 'surface.raised', UI],
+    ['input.border', 'input.background', UI], ['input.border', 'surface.page', UI], ['input.border', 'surface.raised', UI],
+    ['input.border-hover', 'input.background', UI],
+    ['input.border-invalid', 'input.background', UI], ['input.border-invalid', 'surface.page', UI], ['input.border-invalid', 'surface.raised', UI],
     ['focus.ring', 'surface.page', UI], ['focus.ring', 'surface.raised', UI],
   ];
   const fail = [], gap = [];
