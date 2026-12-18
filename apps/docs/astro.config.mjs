@@ -17,6 +17,7 @@ export default defineConfig({
       },
       sidebar: [
         { label: 'Foundations', items: [{ autogenerate: { directory: 'foundations' } }] },
+        { label: 'Components', items: [{ autogenerate: { directory: 'components' } }] },
       ],
     }),
   ],

@@ -1,0 +1,47 @@
+{
+  "$schema": "../../../contracts/schemas/component.schema.json",
+  "name": "Sample",
+  "purpose": "Fixture only, not a real component. It shows every field of the contract so the docs layout and the contract lint can be tested.",
+  "status": "built",
+  "variants": {
+    "built": ["primary", "secondary"],
+    "planned": ["tertiary"]
+  },
+  "parts": [
+    { "name": "root", "description": "The clickable element." },
+    { "name": "label", "description": "The visible text. Required." }
+  ],
+  "props": [
+    { "name": "variant", "type": "one of a fixed set", "allowedValues": ["primary", "secondary"], "default": "primary", "required": false, "description": "Which look the sample uses." },
+    { "name": "disabled", "type": "boolean", "default": false, "required": false, "description": "Stops interaction and shows the disabled cue." },
+    { "name": "label", "type": "string", "required": true, "description": "The visible text." }
+  ],
+  "states": [
+    { "name": "hover", "selector": ":hover", "description": "Background changes. Never carries meaning alone." },
+    { "name": "focus", "selector": ":focus-visible", "description": "Focus ring on keyboard focus only." },
+    { "name": "disabled", "selector": "[data-disabled]", "description": "Dashed border, so the cue is not colour alone." }
+  ],
+  "tokens": [
+    "--ar-sample-background",
+    "--ar-sample-foreground",
+    "--ar-sample-border"
+  ],
+  "keyboard": [
+    { "key": "Enter", "behaviour": "Activates the sample." },
+    { "key": "Space", "behaviour": "Activates the sample." }
+  ],
+  "accessibility": {
+    "role": "button",
+    "accessibleName": "The visible label. Without a visible label, aria-label is required.",
+    "wcag": ["1.4.3", "2.1.1", "2.4.7"],
+    "notes": ["Disabled uses the native disabled attribute.", "The focus ring has at least 3:1 contrast."]
+  },
+  "agent": {
+    "mayChange": ["The sample stylesheet", "The sample tests"],
+    "mustNotChange": ["This contract", "Semantic tokens", "Generated files"]
+  },
+  "errors": [
+    { "code": "SAMPLE-001", "message": "The sample has no label.", "fix": "Pass a label, or set aria-label." },
+    { "code": "SAMPLE-002", "message": "The variant is not one of primary or secondary.", "fix": "Use primary or secondary. Tertiary is planned and not built." }
+  ]
+}
