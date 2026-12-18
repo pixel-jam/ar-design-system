@@ -10,6 +10,8 @@
 //   contracts lint   scripts/contracts-lint.mjs  every contracts/components/*.contract.json against the schema.
 //                    An empty contracts/components/ prints not-checked with its reason, and the step still
 //                    counts as pass (like component-aliases-semantic inside rulebook lint). See check-status.mjs.
+//   contracts check  scripts/contracts-check.mjs  every built contract against its component code, CSS, tokens and props.
+//                    planned contracts are not-checked. Reads the built tokens.css, so it runs after the build.
 import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,6 +27,7 @@ const steps = [
   { name: 'build', cmd: tz, args: ['build', '--no-lint'], kind: 'build' },
   { name: 'css lint', cmd: process.execPath, args: [join(root, 'scripts', 'css-lint.mjs')], kind: 'css' },
   { name: 'contracts lint', cmd: process.execPath, args: [join(root, 'scripts', 'contracts-lint.mjs')], kind: 'contracts' },
+  { name: 'contracts check', cmd: process.execPath, args: [join(root, 'scripts', 'contracts-check.mjs')], kind: 'compare' },
 ];
 
 const results = [];
@@ -42,10 +45,10 @@ for (const step of steps) {
 // Rulebook lint has its own per-rule statuses; show them in full.
 for (const r of results) {
   if (r.name === 'rulebook lint' && r.out) console.log(r.out + '\n');
-  else if ((r.status !== 'pass' || (r.kind === 'contracts' && r.note)) && r.kind !== 'test' && r.kind !== 'build' && r.out) console.log(`--- ${r.name}\n${r.out}\n`);
+  else if ((r.status !== 'pass' || ((r.kind === 'contracts' || r.kind === 'compare') && r.note)) && r.kind !== 'test' && r.kind !== 'build' && r.out) console.log(`--- ${r.name}\n${r.out}\n`);
 }
 console.log('check summary');
 for (const r of results) console.log(`  ${r.status.padEnd(11)} ${r.name}${r.note ? `  (${r.note})` : ''}`);
 const overall = overallOf(results);
 console.log(`  ${overall.padEnd(11)} overall`);
-process.exit(overall === 'fail' || overall === 'gap' ? 1 : 0);
+process.exit(['fail', 'drift', 'gap'].includes(overall) ? 1 : 0);

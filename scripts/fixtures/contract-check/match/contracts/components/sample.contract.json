@@ -1,0 +1,102 @@
+{
+  "$schema": "../../../../../contracts/schemas/component.schema.json",
+  "name": "Sample",
+  "purpose": "Fixture only, not a real component. Used to test scripts/contracts-check.mjs.",
+  "status": "built",
+  "variants": {
+    "built": [
+      "primary",
+      "secondary"
+    ],
+    "planned": [
+      "tertiary"
+    ]
+  },
+  "parts": [
+    {
+      "name": "root",
+      "description": "The element."
+    }
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": "one of a fixed set",
+      "allowedValues": [
+        "primary",
+        "secondary"
+      ],
+      "default": "primary",
+      "required": false,
+      "description": "Which look."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": false,
+      "required": false,
+      "description": "Stops interaction."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "The visible text."
+    }
+  ],
+  "states": [
+    {
+      "name": "hover",
+      "selector": ":hover",
+      "description": "Background changes."
+    },
+    {
+      "name": "disabled",
+      "selector": "[data-disabled]",
+      "description": "Dashed border."
+    }
+  ],
+  "tokens": [
+    "--ar-sample-background",
+    "--ar-sample-border"
+  ],
+  "keyboard": [],
+  "accessibility": {
+    "role": "button",
+    "accessibleName": "The label.",
+    "wcag": [
+      "1.4.3"
+    ],
+    "notes": []
+  },
+  "agent": {
+    "mayChange": [
+      "The sample stylesheet"
+    ],
+    "mustNotChange": [
+      "This contract"
+    ]
+  },
+  "errors": [
+    {
+      "code": "SAMPLE-001",
+      "message": "A file of the component is missing.",
+      "fix": "Create the missing file from the contract."
+    },
+    {
+      "code": "SAMPLE-002",
+      "message": "A state has no selector in the CSS.",
+      "fix": "Add the state's selector from the contract to Sample.css."
+    },
+    {
+      "code": "SAMPLE-003",
+      "message": "A variant has no data attribute selector.",
+      "fix": "Add a [data-variant=\"<name>\"] rule to Sample.css."
+    },
+    {
+      "code": "SAMPLE-004",
+      "message": "The CSS and the contract disagree on tokens.",
+      "fix": "Make the tokens used in Sample.css equal the contract's tokens list."
+    }
+  ]
+}

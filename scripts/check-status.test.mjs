@@ -54,3 +54,13 @@ test('other not-checked results still keep overall at not-checked', () => {
   assert.equal(overallOf([{ status: 'pass' }, css]), 'not-checked');
   assert.equal(stepStatus('contracts', 'gap         contracts lint', 1).status, 'gap');
 });
+
+test('contracts check: drift and gap stop the check, nothing built passes with a note, unreliable built checks stay not-checked', () => {
+  assert.equal(stepStatus('compare', 'drift       contracts check (1 built, 0 planned)', 1).status, 'drift');
+  assert.equal(stepStatus('compare', 'gap         contracts check (1 built, 0 planned)', 1).status, 'gap');
+  const none = stepStatus('compare', 'not-checked contracts check (0 built, 0 planned) (nothing built)', 0);
+  assert.equal(none.status, 'pass');
+  assert.match(none.note, /^not-checked: /);
+  assert.equal(stepStatus('compare', 'not-checked contracts check (1 built, 0 planned)', 0).status, 'not-checked');
+  assert.equal(overallOf([{ status: 'pass' }, { status: 'drift' }, { status: 'gap' }]), 'drift');
+});

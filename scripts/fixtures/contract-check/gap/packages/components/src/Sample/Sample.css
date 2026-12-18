@@ -1,0 +1,5 @@
+/* Fixture stylesheet. */
+.ar-sample { background: var(--ar-sample-background); border: var(--ar-sample-border); }
+.ar-sample[data-variant="primary"] { background: var(--ar-sample-background); }
+.ar-sample:hover { background: var(--ar-sample-background); }
+.ar-sample.is-off { border: var(--ar-sample-border); }
