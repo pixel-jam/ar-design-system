@@ -8,6 +8,8 @@ If a rule here conflicts with something else, this file wins.
 - This repository is the single source of truth for the AR Design System.
 - If something in Figma, docs, chat or memory disagrees with the repository, the repository is right.
   Report the difference; do not silently "fix" the repository to match an outside source.
+- Read these first: `AGENTS.md`, `DECISIONS.md` (answers the owner has given) and
+  `GAPS.md` (open questions).
 
 ## 2. Tokens
 
@@ -65,3 +67,18 @@ When reporting the outcome of any check, use only these words:
 | `not-checked` | Not verified (say why).                                 |
 
 Do not use other words such as "ok", "warning" or "probably fine".
+
+## 7. Components
+
+1. **Contract first.** Do not write component code until `contracts/components/` has a contract for it.
+2. **Obey the contract.** Change only what the contract's `agent.mayChange` lists. Never change what
+   `agent.mustNotChange` lists. If code and contract disagree, the contract is right: report the
+   difference; do not edit the contract to match the code.
+3. **Build only what is listed as built.** Variants and states the contract lists as planned later are not built.
+4. **Style only with `var(--ar-...)` custom properties.** No raw colours, sizes, durations or easings
+   anywhere in component CSS or code. Layout spacing uses semantic spacing tokens.
+5. **Component tokens alias semantic tokens only.**
+6. **Never edit generated files**, including anything named `*.generated.*` and `packages/tokens/dist`.
+7. **Unanswered questions go into `GAPS.md`.** Do not guess. A decision the owner has made is in `DECISIONS.md`.
+8. **Report component checks with the five result words only** (section 6).
+9. **Share changes with `npm run ship`** (section 5).
